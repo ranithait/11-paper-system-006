@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title class="title-en">SDLC Study Guide - Bilingual Worksheet</title>
+    <title class="title-si">SDLC අධ්‍යයන මාර්ගෝපදේශය - ද්විභාෂා වැඩ පත්‍රිකාව</title>
+    
+    <style>
+        /* ================================================= */
+        /* DARK THEME & POLYGON MATRIX BACKGROUND */
+        /* ================================================= */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: #121212; /* Dark Theme Base */
+            color: #e0e0e0; /* Light text */
+            
+            /* Dark Polygon Matrix Background */
+            background-image: radial-gradient(circle, rgba(0, 255, 153, 0.1) 1px, transparent 1px), 
+                              radial-gradient(circle, rgba(0, 255, 153, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: rgba(18, 18, 18, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 255, 153, 0.2);
+        }
+        h1, h2 {
+            color: #00ff99; 
+            border-bottom: 2px solid #00ff99;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background-color: #1e1e1e;
+        }
+        /* ENLARGE & COLORIZE QUESTION FONTS */
+        .question-block h3 {
+            margin-top: 0;
+            color: #00ff99; /* Neon Green */
+            font-size: 1.2em; /* Slightly enlarged */
+        }
+        .mcq-option label {
+             color: #e0e0e0; /* Light Gray for options */
+        }
+        .sinhala-text {
+            color: #c0c0c0; /* Slightly muted for Sinhala */
+            font-family: 'Iskoola Pota', sans-serif;
+            font-style: italic;
+            display: block;
+            margin-top: 5px;
+            font-size: 0.95em;
+        }
+        
+        /* ================================================= */
+        /* LANGUAGE TOGGLE LOGIC */
+        /* ================================================= */
+        .english-ui, .english-text {
+            display: block;
+        }
+        .sinhala-ui, .sinhala-text {
+            display: block;
+        }
+        
+        /* 1. In Sinhala UI, English should not be shown. */
+        body.sinhala-only .english-ui,
+        body.sinhala-only .english-text {
+            display: none !important;
+        }
+        /* 2. If English selected, whole UI in English (hide Sinhala) */
+        body.english-only .sinhala-ui,
+        body.english-only .sinhala-text {
+             display: none !important;
+        }
+        
+        /* ================================================= */
+        /* TOP BAR & EMOJIS (FIX BUTTON MOVEMENT) */
+        /* ================================================= */
+        #top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap; 
+        }
+        #lang-selector {
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+        #emoji-nav {
+            display: flex;
+            gap: 15px;
+            flex-grow: 1; /* Allow emojis to fill space */
+            justify-content: center;
+            min-height: 40px; /* Fix vertical movement */
+        }
+        .emoji-concept {
+            font-size: 2em;
+            cursor: pointer;
+            transition: transform 0.2s, text-shadow 0.2s;
+            line-height: 1;
+        }
+        
+        /* ================================================= */
+        /* ACTION BUTTONS (BOTTOM) */
+        /* ================================================= */
+        .action-buttons-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .action-buttons-bottom button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: 2px solid #00ff99; /* Neon border */
+            border-radius: 6px;
+            margin-top: 0;
+            background-color: #333; /* Dark background */
+            color: #00ff99; /* Neon text */
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .action-buttons-bottom button:hover {
+            background-color: #00ff99;
+            color: #121212;
+        }
+
+        /* Print Specific Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 12pt;
+            }
+            .container {
+                box-shadow: none !important;
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #top-bar, .action-buttons-bottom, #score-display small {
+                display: none !important;
+            }
+            .question-block {
+                border: 1px dashed #666 !important;
+                background: #f9f9f9 !important;
+                page-break-inside: avoid;
+            }
+            /* Show only English text when printing to keep it concise */
+            body:not(.sinhala-only) .sinhala-text { display: none; }
+            body.sinhala-only .english-text { display: none; }
+        }
+    </style>
+</head>
+<body class="english-only"> <div class="container">
+        
+        <div id="top-bar">
+            <div id="lang-selector">
+                <button onclick="setLanguage('en')" id="lang-en" class="active">English</button>
+                <button onclick="setLanguage('si')" id="lang-si">සිංහල</button>
+            </div>
+            
+            <div id="emoji-nav"></div>
+        </div>
+        
+        <label for="student-name" class="english-ui">Student Name:</label>
+        <label for="student-name" class="sinhala-ui">ඔබේ නම:</label>
+        <input type="text" id="student-name" placeholder="Enter your name here... / ඔබේ නම මෙහි ඇතුළත් කරන්න..." style="margin-bottom: 20px;">
+        
+        <h1 class="english-ui">SDLC Study Guide - Bilingual Interactive Worksheet</h1>
+        <h1 class="sinhala-ui">පද්ධති සංවර්ධන ජීවන චක්‍රය - ද්විභාෂා අන්තර්ක්‍රියාකාරී වැඩ පත්‍රිකාව</h1>
+
+        <form id="sdlc-quiz">
+            
+            <h2 class="english-ui">I. Multiple Choice Questions (50)</h2>
+            <h2 class="sinhala-ui">I. බහුවරණ ප්‍රශ්න (50)</h2>
+            <hr>
+
+            <div class="question-block" id="q1">
+                <h3 class="english-text">1. What is the main goal of the System Development Life Cycle (SDLC)?</h3>
+                <span class="sinhala-text">1. පද්ධති සංවර්ධන ජීවන චක්‍රයේ (SDLC) ප්‍රධාන අරමුණ කුමක්ද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q1" value="A"> A. <span class="english-text">To manage the entire lifespan of a business organization.</span> <span class="sinhala-text">(ව්‍යාපාර සංවිධානයක සමස්ත ජීවන කාලය කළමනාකරණය කිරීම.)</span></label>
+                    <label><input type="radio" name="q1" value="B"> B. <span class="english-text">To ensure a system is developed efficiently, on time, and meets all specified user requirements.</span> <span class="sinhala-text">(පද්ධතියක් කාර්යක්ෂමව, නියමිත වේලාවට සහ සියලු නිශ්චිත පරිශීලක අවශ්‍යතා සපුරාලන බවට සහතික කිරීම.)</span></label>
+                    <label><input type="radio" name="q1" value="C"> C. <span class="english-text">To exclusively handle security patches and system updates.</span> <span class="sinhala-text">(ආරක්ෂක පැච් සහ පද්ධති යාවත්කාලීන කිරීම් පමණක් හසුරුවීම.)</span></label>
+                    <label><input type="radio" name="q1" value="D"> D. <span class="english-text">To write program code based only on the system's architecture.</span> <span class="sinhala-text">(පද්ධතියේ ගෘහනිර්මාණ ශිල්පය මත පමණක් පදනම්ව වැඩසටහන් කේතය ලිවීම.)</span></label>
+                </div>
+                <div class="result" id="r1"></div>
+                <div class="solution" id="s1">Solution: <span class="english-text">B. To ensure a system is developed efficiently, on time, and meets all specified user requirements.</span> <span class="sinhala-text">පිළිතුර: B. පද්ධතියක් කාර්යක්ෂමව, නියමිත වේලාවට සහ සියලු නිශ්චිත පරිශීලක අවශ්‍යතා සපුරාලන බවට සහතික කිරීම.</span></div>
+            </div>
+
+            <div class="question-block" id="q2">
+                <h3 class="english-text">2. An Information System (IS) is a set of interrelated components that work together for what primary purpose?</h3>
+                <span class="sinhala-text">2. තොරතුරු පද්ධතියක් (IS) යනු එකට ක්‍රියා කරන අන්තර් සම්බන්ධිත සංරචක සමූහයකි. එහි ප්‍රාථමික අරමුණ කුමක්ද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q2" value="A"> A. <span class="english-text">To solely collect and process hardware components.</span> <span class="sinhala-text">(දෘඪාංග සංරචක පමණක් එකතු කිරීම සහ සැකසීම.)</span></label>
+                    <label><input type="radio" name="q2" value="B"> B. <span class="english-text">To support decision-making, coordination, control, analysis, and visualization in an organization.</span> <span class="sinhala-text">(සංවිධානයක තීරණ ගැනීම, සම්බන්ධීකරණය, පාලනය, විශ්ලේෂණය සහ දෘශ්‍යකරණය සඳහා සහාය වීම.)</span></label>
+                    <label><input type="radio" name="q2" value="C"> C. <span class="english-text">To write the actual program code for a new application.</span> <span class="sinhala-text">(නව යෙදුමක් සඳහා සත්‍ය වැඩසටහන් කේතය ලිවීම.)</span></label>
+                    <label><input type="radio" name="q2" value="D"> D. <span class="english-text">To train all end-users on how to operate the new system.</span> <span class="sinhala-text">(නව පද්ධතිය ක්‍රියාත්මක කරන ආකාරය පිළිබඳව සියලුම අවසාන පරිශීලකයින් පුහුණු කිරීම.)</span></label>
+                </div>
+                <div class="result" id="r2"></div>
+                <div class="solution" id="s2">Solution: <span class="english-text">B. To support decision-making, coordination, control, analysis, and visualization in an organization.</span> <span class="sinhala-text">පිළිතුර: B. සංවිධානයක තීරණ ගැනීම, සම්බන්ධීකරණය, පාලනය, විශ්ලේෂණය සහ දෘශ්‍යකරණය සඳහා සහාය වීම.</span></div>
+            </div>
+
+            <div class="question-block" id="q3">
+                <h3 class="english-text">3. Which of the following is **NOT** listed as a typical component of an Information System (IS)?</h3>
+                <span class="sinhala-text">3. පහත සඳහන් දේවලින් තොරතුරු පද්ධතියක (IS) සාමාන්‍ය සංරචකයක් ලෙස ලැයිස්තුගත කර නොමැත්තේ කුමක්ද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q3" value="A"> A. <span class="english-text">People</span> <span class="sinhala-text">(මිනිසුන්)</span></label>
+                    <label><input type="radio" name="q3" value="B"> B. <span class="english-text">Strategic Goals</span> <span class="sinhala-text">(උපාය මාර්ගික ඉලක්ක)</span></label>
+                    <label><input type="radio" name="q3" value="C"> C. <span class="english-text">Software</span> <span class="sinhala-text">(මෘදුකාංග)</span></label>
+                    <label><input type="radio" name="q3" value="D"> D. <span class="english-text">Networks</span> <span class="sinhala-text">(ජාල)</span></label>
+                </div>
+                <div class="result" id="r3"></div>
+                <div class="solution" id="s3">Solution: <span class="english-text">B. Strategic Goals. (Strategic goals are *achieved* using the IS, but not a *component*.)</span> <span class="sinhala-text">පිළිතුර: B. උපාය මාර්ගික ඉලක්ක.</span></div>
+            </div>
+            
+            <div class="question-block" id="q4">
+                <h3 class="english-text">4. In the context of the SDLC stages, what activity does "gathering input from stakeholders" belong to?</h3>
+                <span class="sinhala-text">4. SDLC අදියරවල සන්දර්භය තුළ, "පාර්ශවකරුවන්ගෙන් තොරතුරු රැස් කිරීම" අයත් වන්නේ කුමන ක්‍රියාකාරකමටද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q4" value="A"> A. <span class="english-text">Designing the solution</span> <span class="sinhala-text">(විසඳුම සැලසුම් කිරීම)</span></label>
+                    <label><input type="radio" name="q4" value="B"> B. <span class="english-text">Coding of the solution</span> <span class="sinhala-text">(විසඳුම කේතනය කිරීම)</span></label>
+                    <label><input type="radio" name="q4" value="C"> C. <span class="english-text">Identification of requirements</span> <span class="sinhala-text">(අවශ්‍යතා හඳුනා ගැනීම)</span></label>
+                    <label><input type="radio" name="q4" value="D"> D. <span class="english-text">Testing and debugging</span> <span class="sinhala-text">(පරීක්ෂා කිරීම සහ දෝෂ නිවැරදි කිරීම)</span></label>
+                </div>
+                <div class="result" id="r4"></div>
+                <div class="solution" id="s4">Solution: <span class="english-text">C. Identification of requirements.</span> <span class="sinhala-text">පිළිතුර: C. අවශ්‍යතා හඳුනා ගැනීම.</span></div>
+            </div>
+            
+            <div class="question-block" id="q5">
+                <h3 class="english-text">5. The creation of the **blueprint** for the system, including **wireframes** for the user interface and the **database schema**, occurs during which stage?</h3>
+                <span class="sinhala-text">5. පද්ධතිය සඳහා **සැලැස්මක් (blueprint)**, **වයර්ෆ්‍රේම් (wireframes)** සහ **දත්ත සමුදා යෝජනා ක්‍රමය (database schema)** ඇතුළත්ව නිර්මාණය කිරීම සිදු වන්නේ කුමන අදියරේදීද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q5" value="A"> A. <span class="english-text">Identification of requirements</span> <span class="sinhala-text">(අවශ්‍යතා හඳුනා ගැනීම)</span></label>
+                    <label><input type="radio" name="q5" value="B"> B. <span class="english-text">Designing the solution</span> <span class="sinhala-text">(විසඳුම සැලසුම් කිරීම)</span></label>
+                    <label><input type="radio" name="q5" value="C"> C. <span class="english-text">Coding of the solution</span> <span class="sinhala-text">(විසඳුම කේතනය කිරීම)</span></label>
+                    <label><input type="radio" name="q5" value="D"> D. <span class="english-text">Deployment of the system</span> <span class="sinhala-text">(පද්ධතිය යෙදවීම)</span></label>
+                </div>
+                <div class="result" id="r5"></div>
+                <div class="solution" id="s5">Solution: <span class="english-text">B. Designing the solution.</span> <span class="sinhala-text">පිළිතුර: B. විසඳුම සැලසුම් කිරීම.</span></div>
+            </div>
+            
+            <div class="question-block" id="q6">
+                <h3 class="english-text">6. If developers are writing program code (e.g., in Python or Java) to implement system logic, they are executing which SDLC stage?</h3>
+                <span class="sinhala-text">6. සංවර්ධකයින් පද්ධති තර්කය ක්‍රියාත්මක කිරීමට වැඩසටහන් කේතය ලියන්නේ නම්, ඔවුන් SDLC හි කුමන අදියර ක්‍රියාත්මක කරන්නේද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q6" value="A"> A. <span class="english-text">Designing the solution</span> <span class="sinhala-text">(විසඳුම සැලසුම් කිරීම)</span></label>
+                    <label><input type="radio" name="q6" value="B"> B. <span class="english-text">Coding of the solution</span> <span class="sinhala-text">(විසඳුම කේතනය කිරීම)</span></label>
+                    <label><input type="radio" name="q6" value="C"> C. <span class="english-text">Testing and debugging</span> <span class="sinhala-text">(පරීක්ෂා කිරීම සහ දෝෂ නිවැරදි කිරීම)</span></label>
+                    <label><input type="radio" name="q6" value="D"> D. <span class="english-text">Maintenance of the system</span> <span class="sinhala-text">(පද්ධතිය නඩත්තු කිරීම)</span></label>
+                </div>
+                <div class="result" id="r6"></div>
+                <div class="solution" id="s6">Solution: <span class="english-text">B. Coding of the solution.</span> <span class="sinhala-text">පිළිතුර: B. විසඳුම කේතනය කිරීම.</span></div>
+            </div>
+            
+            <div class="question-block" id="q7">
+                <h3 class="english-text">7. Running **User Acceptance Tests (UAT)** and **unit tests** to ensure the system correctly registers a book return is part of which stage?</h3>
+                <span class="sinhala-text">7. පද්ධතියක් සිදුවීමක් නිවැරදිව ලියාපදිංචි කරන බවට සහතික කිරීම සඳහා **පරිශීලක පිළිගැනීමේ පරීක්ෂණ (UAT)** සහ **ඒකක පරීක්ෂණ** ධාවනය කිරීම කුමන අදියරට අයත්ද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q7" value="A"> A. <span class="english-text">Identification of requirements</span> <span class="sinhala-text">(අවශ්‍යතා හඳුනා ගැනීම)</span></label>
+                    <label><input type="radio" name="q7" value="B"> B. <span class="english-text">Designing the solution</span> <span class="sinhala-text">(විසඳුම සැලසුම් කිරීම)</span></label>
+                    <label><input type="radio" name="q7" value="C"> C. <span class="english-text">Coding of the solution</span> <span class="sinhala-text">(විසඳුම කේතනය කිරීම)</span></label>
+                    <label><input type="radio" name="q7" value="D"> D. <span class="english-text">Testing and debugging</span> <span class="sinhala-text">(පරීක්ෂා කිරීම සහ දෝෂ නිවැරදි කිරීම)</span></label>
+                </div>
+                <div class="result" id="r7"></div>
+                <div class="solution" id="s7">Solution: <span class="english-text">D. Testing and debugging.</span> <span class="sinhala-text">පිළිතුර: D. පරීක්ෂා කිරීම සහ දෝෂ නිවැරදි කිරීම.</span></div>
+            </div>
+            
+            <div class="question-block" id="q8">
+                <h3 class="english-text">8. The stage involving installing the finalized software on the main server and **training librarians** on its use is:</h3>
+                <span class="sinhala-text">8. අවසාන කරන ලද මෘදුකාංගය ප්‍රධාන සේවාදායකයේ ස්ථාපනය කිරීම සහ **පුස්තකාලයාධිපතිවරුන් පුහුණු කිරීම** ඇතුළත් අදියර වන්නේ:</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q8" value="A"> A. <span class="english-text">Testing and debugging</span> <span class="sinhala-text">(පරීක්ෂා කිරීම සහ දෝෂ නිවැරදි කිරීම)</span></label>
+                    <label><input type="radio" name="q8" value="B"> B. <span class="english-text">Deployment of the system</span> <span class="sinhala-text">(පද්ධතිය යෙදවීම)</span></label>
+                    <label><input type="radio" name="q8" value="C"> C. <span class="english-text">Maintenance of the system</span> <span class="sinhala-text">(පද්ධතිය නඩත්තු කිරීම)</span></label>
+                    <label><input type="radio" name="q8" value="D"> D. <span class="english-text">Coding of the solution</span> <span class="sinhala-text">(විසඳුම කේතනය කිරීම)</span></label>
+                </div>
+                <div class="result" id="r8"></div>
+                <div class="solution" id="s8">Solution: <span class="english-text">B. Deployment of the system.</span> <span class="sinhala-text">පිළිතුර: B. පද්ධතිය යෙදවීම.</span></div>
+            </div>
+            
+            <div class="question-block" id="q9">
+                <h3 class="english-text">9. Ongoing activities like **releasing a patch to fix a security vulnerability** or **adding a new feature for email reminders** fall under:</h3>
+                <span class="sinhala-text">9. **ආරක්ෂක අවදානමක් නිවැරදි කිරීමට patch එකක් නිකුත් කිරීම** හෝ **ඊමේල් මතක් කිරීම් සඳහා නව විශේෂාංගයක් එක් කිරීම** වැනි අඛණ්ඩ ක්‍රියාකාරකම් අයත් වන්නේ:</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q9" value="A"> A. <span class="english-text">Deployment of the system</span> <span class="sinhala-text">(පද්ධතිය යෙදවීම)</span></label>
+                    <label><input type="radio" name="q9" value="B"> B. <span class="english-text">Testing and debugging</span> <span class="sinhala-text">(පරීක්ෂා කිරීම සහ දෝෂ නිවැරදි කිරීම)</span></label>
+                    <label><input type="radio" name="q9" value="C"> C. <span class="english-text">Designing the solution</span> <span class="sinhala-text">(විසඳුම සැලසුම් කිරීම)</span></label>
+                    <label><input type="radio" name="q9" value="D"> D. <span class="english-text">Maintenance of the system</span> <span class="sinhala-text">(පද්ධතිය නඩත්තු කිරීම)</span></label>
+                </div>
+                <div class="result" id="r9"></div>
+                <div class="solution" id="s9">Solution: <span class="english-text">D. Maintenance of the system.</span> <span class="sinhala-text">පිළිතුර: D. පද්ධතිය නඩත්තු කිරීම.</span></div>
+            </div>
+            
+            <div class="question-block" id="q10">
+                <h3 class="english-text">10. Which SDLC model is characterized as a **sequential, linear approach** where one phase must be completed before the next begins?</h3>
+                <span class="sinhala-text">10. එක් අදියරක් අවසන් වූ පසු ඊළඟ අදියර ආරම්භ කළ යුතු **අනුක්‍රමික, රේඛීය ප්‍රවේශයක්** ලෙස සංලක්ෂිත SDLC ආකෘතිය කුමක්ද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q10" value="A"> A. <span class="english-text">Agile Model</span> <span class="sinhala-text">(ඇජයිල් ආකෘතිය)</span></label>
+                    <label><input type="radio" name="q10" value="B"> B. <span class="english-text">V-Model</span> <span class="sinhala-text">(වී-ආකෘතිය)</span></label>
+                    <label><input type="radio" name="q10" value="C"> C. <span class="english-text">Waterfall Model</span> <span class="sinhala-text">(දිය ඇල්ල ආකෘතිය)</span></label>
+                    <label><input type="radio" name="q10" value="D"> D. <span class="english-text">Spiral Model</span> <span class="sinhala-text">(ස්පයිරල් ආකෘතිය)</span></label>
+                </div>
+                <div class="result" id="r10"></div>
+                <div class="solution" id="s10">Solution: <span class="english-text">C. Waterfall Model.</span> <span class="sinhala-text">පිළිතුර: C. දිය ඇල්ල ආකෘතිය.</span></div>
+            </div>
+            
+            <div class="question-block" id="q11"> <h3 class="english-text">11. The Waterfall Model is suitable for projects with **stable requirements** that are:</h3> <span class="sinhala-text">11. ස්ථාවර අවශ්‍යතා සහිත කුමන ආකාරයේ ව්‍යාපෘති සඳහා දිය ඇල්ල ආකෘතිය සුදුසුද?</span> <div class="mcq-option"> <label><input type="radio" name="q11" value="A"> A. <span class="english-text">Complex and large-scale.</span> <span class="sinhala-text">(සංකීර්ණ සහ මහා පරිමාණ.)</span></label> <label><input type="radio" name="q11" value="B"> B. <span class="english-text">Small and well-understood.</span> <span class="sinhala-text">(කුඩා සහ හොඳින් තේරුම් ගත්.)</span></label> <label><input type="radio" name="q11" value="C"> C. <span class="english-text">Constantly evolving based on user feedback.</span> <span class="sinhala-text">(පරිශීලක ප්‍රතිපෝෂණ මත නිරන්තරයෙන් වෙනස් වන.)</span></label> <label><input type="radio" name="q11" value="D"> D. <span class="english-text">Distributed across multiple development teams.</span> <span class="sinhala-text">(බහු සංවර්ධන කණ්ඩායම් හරහා බෙදා හරින ලද.)</span></label> </div> <div class="result" id="r11"></div> <div class="solution" id="s11">Solution: <span class="english-text">B. Small and well-understood.</span> <span class="sinhala-text">පිළිතුර: B. කුඩා සහ හොඳින් තේරුම් ගත්.</span></div> </div>
+            <div class="question-block" id="q12"> <h3 class="english-text">12. What is the key risk highlighted for the Waterfall Model?</h3> <span class="sinhala-text">12. දිය ඇල්ල ආකෘතිය සඳහා ඉස්මතු කර ඇති ප්‍රධාන අවදානම කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q12" value="A"> A. <span class="english-text">Over-documentation of requirements.</span> <span class="sinhala-text">(අවශ්‍යතා අධික ලෙස ලේඛනගත කිරීම.)</span></label> <label><input type="radio" name="q12" value="B"> B. <span class="english-text">Excessive customer involvement.</span> <span class="sinhala-text">(අධික පාරිභෝගික සහභාගීත්වය.)</span></label> <label><input type="radio" name="q12" value="C"> C. <span class="english-text">Difficulty in producing working software quickly.</span> <span class="sinhala-text">(ක්‍රියාකාරී මෘදුකාංග ඉක්මනින් නිපදවීමේ දුෂ්කරතාවය.)</span></label> <label><input type="radio" name="q12" value="D"> D. <span class="english-text">Difficulty in incorporating changes once a later stage, like coding, has begun.</span> <span class="sinhala-text">(කේතකරණය වැනි පසුකාලීන අදියරක් ආරම්භ කළ පසු වෙනස්කම් ඇතුළත් කිරීමේ දුෂ්කරතාවය.)</span></label> </div> <div class="result" id="r12"></div> <div class="solution" id="s12">Solution: <span class="english-text">D. Difficulty in incorporating changes once a later stage, like coding, has begun.</span> <span class="sinhala-text">පිළිතුර: D. කේතකරණය වැනි පසුකාලීන අදියරක් ආරම්භ කළ පසු වෙනස්කම් ඇතුළත් කිරීමේ දුෂ්කරතාවය.</span></div> </div>
+            <div class="question-block" id="q13"> <h3 class="english-text">13. The **Agile Model** is an **iterative and incremental** approach that focuses on:</h3> <span class="sinhala-text">13. **ඇජයිල් ආකෘතිය** යනු **පුනරාවර්තන සහ වර්ධක** ප්‍රවේශයක් වන අතර එය අවධානය යොමු කරන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q13" value="A"> A. <span class="english-text">Sequential planning and fixed costs.</span> <span class="sinhala-text">(අනුක්‍රමික සැලසුම්කරණය සහ ස්ථාවර පිරිවැය.)</span></label> <label><input type="radio" name="q13" value="B"> B. <span class="english-text">Strict adherence to the initial plan.</span> <span class="sinhala-text">(ආරම්භක සැලැස්මට දැඩි ලෙස අනුගත වීම.)</span></label> <label><input type="radio" name="q13" value="C"> C. <span class="english-text">Flexibility, customer collaboration, and producing working software in short cycles.</span> <span class="sinhala-text">(නම්‍යශීලීභාවය, පාරිභෝගික සහයෝගීතාවය සහ කෙටි චක්‍ර තුළ ක්‍රියාකාරී මෘදුකාංග නිපදවීම.)</span></label> <label><input type="radio" name="q13" value="D"> D. <span class="english-text">Completing all requirements before any testing begins.</span> <span class="sinhala-text">(ඕනෑම පරීක්ෂණයක් ආරම්භ කිරීමට පෙර සියලු අවශ්‍යතා සම්පූර්ණ කිරීම.)</span></label> </div> <div class="result" id="r13"></div> <div class="solution" id="s13">Solution: <span class="english-text">C. Flexibility, customer collaboration, and producing working software in short cycles.</span> <span class="sinhala-text">පිළිතුර: C. නම්‍යශීලීභාවය, පාරිභෝගික සහයෝගීතාවය සහ කෙටි චක්‍ර තුළ ක්‍රියාකාරී මෘදුකාංග නිපදවීම.</span></div> </div>
+            <div class="question-block" id="q14"> <h3 class="english-text">14. The short, iterative cycles in the Agile Model are commonly referred to as:</h3> <span class="sinhala-text">14. ඇජයිල් ආකෘතියේ කෙටි, පුනරාවර්තන චක්‍ර සාමාන්‍යයෙන් හඳුන්වන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q14" value="A"> A. <span class="english-text">Phases</span> <span class="sinhala-text">(අදියර)</span></label> <label><input type="radio" name="q14" value="B"> B. <span class="english-text">Deliverables</span> <span class="sinhala-text">(භාරදීම්)</span></label> <label><input type="radio" name="q14" value="C"> C. <span class="english-text">Sprints</span> <span class="sinhala-text">(ස්ප්‍රින්ට්ස්)</span></label> <label><input type="radio" name="q14" value="D"> D. <span class="english-text">Modules</span> <span class="sinhala-text">(මොඩියුල)</span></label> </div> <div class="result" id="r14"></div> <div class="solution" id="s14">Solution: <span class="english-text">C. Sprints.</span> <span class="sinhala-text">පිළිතුර: C. ස්ප්‍රින්ට්ස්.</span></div> </div>
+            <div class="question-block" id="q15"> <h3 class="english-text">15. For which project scenario is the **Agile Model** best suited?</h3> <span class="sinhala-text">15. **ඇජයිල් ආකෘතිය** වඩාත් සුදුසු වන්නේ කුමන ව්‍යාපෘති අවස්ථාව සඳහාද?</span> <div class="mcq-option"> <label><input type="radio" name="q15" value="A"> A. <span class="english-text">Developing a system with stable, unchanging requirements.</span> <span class="sinhala-text">(ස්ථාවර, වෙනස් නොවන අවශ්‍යතා සහිත පද්ධතියක් සංවර්ධනය කිරීම.)</span></label> <label><input type="radio" name="q15" value="B"> B. <span class="english-text">Developing a simple, fixed-function reporting tool.</span> <span class="sinhala-text">(සරල, ස්ථාවර කාර්යයක් සහිත වාර්තාකරණ මෙවලමක් සංවර්ධනය කිරීම.)</span></label> <label><input type="radio" name="q15" value="C"> C. <span class="english-text">Developing a new mobile app where user feedback constantly informs the next iteration.</span> <span class="sinhala-text">(පරිශීලක ප්‍රතිපෝෂණ නිරන්තරයෙන් ඊළඟ පුනරාවර්තනයට දැනුම් දෙන නව ජංගම යෙදුමක් සංවර්ධනය කිරීම.)</span></label> <label><input type="radio" name="q15" value="D"> D. <span class="english-text">Projects where early testing is not a priority.</span> <span class="sinhala-text">(මුල් පරීක්ෂණය ප්‍රමුඛතාවයක් නොවන ව්‍යාපෘති.)</span></label> </div> <div class="result" id="r15"></div> <div class="solution" id="s15">Solution: <span class="english-text">C. Developing a new mobile app where user feedback constantly informs the next iteration.</span> <span class="sinhala-text">පිළිතුර: C. පරිශීලක ප්‍රතිපෝෂණ නිරන්තරයෙන් ඊළඟ පුනරාවර්තනයට දැනුම් දෙන නව ජංගම යෙදුමක් සංවර්ධනය කිරීම.</span></div> </div>
+            <div class="question-block" id="q16"> <h3 class="english-text">16. The **V-Model** is described as an **extension** of which other model?</h3> <span class="sinhala-text">16. **වී-ආකෘතිය** වෙනත් කුමන SDLC ආකෘතියක **දිගුවක්** ලෙස විස්තර කර තිබේද?</span> <div class="mcq-option"> <label><input type="radio" name="q16" value="A"> A. <span class="english-text">Agile Model</span> <span class="sinhala-text">(ඇජයිල් ආකෘතිය)</span></label> <label><input type="radio" name="q16" value="B"> B. <span class="english-text">Waterfall Model</span> <span class="sinhala-text">(දිය ඇල්ල ආකෘතිය)</span></label> <label><input type="radio" name="q16" value="C"> C. <span class="english-text">Iterative Model</span> <span class="sinhala-text">(පුනරාවර්තන ආකෘතිය)</span></label> <label><input type="radio" name="q16" value="D"> D. <span class="english-text">Prototyping Model</span> <span class="sinhala-text">(මූලාකෘති ආකෘතිය)</span></label> </div> <div class="result" id="r16"></div> <div class="solution" id="s16">Solution: <span class="english-text">B. Waterfall Model.</span> <span class="sinhala-text">පිළිතුර: B. දිය ඇල්ල ආකෘතිය.</span></div> </div>
+            <div class="question-block" id="q17"> <h3 class="english-text">17. The V-Model places a strong emphasis on **early testing** because it plans a corresponding **\_\_\_\_\_\_\_\_\_\_\_** for every development phase.</h3> <span class="sinhala-text">17. වී-ආකෘතිය **මුල් පරීක්ෂණ** කෙරෙහි දැඩි අවධානයක් යොමු කරයි, මන්ද එය සෑම සංවර්ධන අදියරක් සඳහාම අනුරූප **\_\_\_\_\_\_\_\_\_\_\_** සැලසුම් කරයි.</span> <div class="mcq-option"> <label><input type="radio" name="q17" value="A"> A. <span class="english-text">Documentation review</span> <span class="sinhala-text">(ලේඛන සමාලෝචනය)</span></label> <label><input type="radio" name="q17" value="B"> B. <span class="english-text">Coding phase</span> <span class="sinhala-text">(කේතකරණ අදියර)</span></label> <label><input type="radio" name="q17" value="C"> C. <span class="english-text">Testing activity</span> <span class="sinhala-text">(පරීක්ෂණ ක්‍රියාකාරකම)</span></label> <label><input type="radio" name="q17" value="D"> D. <span class="english-text">Deployment checklist</span> <span class="sinhala-text">(යෙදවීමේ පිරික්සුම් ලැයිස්තුව)</span></label> </div> <div class="result" id="r17"></div> <div class="solution" id="s17">Solution: <span class="english-text">C. Testing activity.</span> <span class="sinhala-text">පිළිතුර: C. පරීක්ෂණ ක්‍රියාකාරකම.</span></div> </div>
+            <div class="question-block" id="q18"> <h3 class="english-text">18. In the V-Model, defining **acceptance test cases** is planned during which phase?</h3> <span class="sinhala-text">18. වී-ආකෘතියේදී, **පිළිගැනීමේ පරීක්ෂණ අවස්ථා (acceptance test cases)** නිර්වචනය කිරීම සැලසුම් කරන්නේ කුමන අදියරේදීද?</span> <div class="mcq-option"> <label><input type="radio" name="q18" value="A"> A. <span class="english-text">Designing the solution</span> <span class="sinhala-text">(විසඳුම සැලසුම් කිරීම)</span></label> <label><input type="radio" name="q18" value="B"> B. <span class="english-text">Coding of the solution</span> <span class="sinhala-text">(විසඳුම කේතනය කිරීම)</span></label> <label><input type="radio" name="q18" value="C"> C. <span class="english-text">Requirements phase</span> <span class="sinhala-text">(අවශ්‍යතා අදියර)</span></label> <label><input type="radio" name="q18" value="D"> D. <span class="english-text">Testing and debugging</span> <span class="sinhala-text">(පරීක්ෂා කිරීම සහ දෝෂ නිවැරදි කිරීම)</span></label> </div> <div class="result" id="r18"></div> <div class="solution" id="s18">Solution: <span class="english-text">C. Requirements phase.</span> <span class="sinhala-text">පිළිතුර: C. අවශ්‍යතා අදියර.</span></div> </div>
+            <div class="question-block" id="q19"> <h3 class="english-text">19. In the V-Model, defining **integration test cases** is planned during which phase?</h3> <span class="sinhala-text">19. වී-ආකෘතියේදී, **ඒකාබද්ධ කිරීමේ පරීක්ෂණ අවස්ථා (integration test cases)** නිර්වචනය කිරීම සැලසුම් කරන්නේ කුමන අදියරේදීද?</span> <div class="mcq-option"> <label><input type="radio" name="q19" value="A"> A. <span class="english-text">Requirements phase</span> <span class="sinhala-text">(අවශ්‍යතා අදියර)</span></label> <label><input type="radio" name="q19" value="B"> B. <span class="english-text">Design phase</span> <span class="sinhala-text">(සැලසුම් අදියර)</span></label> <label><input type="radio" name="q19" value="C"> C. <span class="english-text">Coding phase</span> <span class="sinhala-text">(කේතකරණ අදියර)</span></label> <label><input type="radio" name="q19" value="D"> D. <span class="english-text">Deployment phase</span> <span class="sinhala-text">(යෙදවීමේ අදියර)</span></label> </div> <div class="result" id="r19"></div> <div class="solution" id="s19">Solution: <span class="english-text">B. Design phase.</span> <span class="sinhala-text">පිළිතුර: B. සැලසුම් අදියර.</span></div> </div>
+            <div class="question-block" id="q20"> <h3 class="english-text">20. A Customer Relationship Management (CRM) system, using software like Salesforce and storing customer purchase history, is given as an example of what?</h3> <span class="sinhala-text">20. Salesforce වැනි මෘදුකාංග භාවිතා කරන සහ පාරිභෝගික මිලදී ගැනීමේ ඉතිහාසය ගබඩා කරන පාරිභෝගික සම්බන්ධතා කළමනාකරණ (CRM) පද්ධතියක් උදාහරණයක් ලෙස සපයන්නේ කුමක් සඳහාද?</span> <div class="mcq-option"> <label><input type="radio" name="q20" value="A"> A. <span class="english-text">A hardware-only solution.</span> <span class="sinhala-text">(දෘඪාංග-පමණක් විසඳුමක්.)</span></label> <label><input type="radio" name="q20" value="B"> B. <span class="english-text">A simple reporting tool.</span> <span class="sinhala-text">(සරල වාර්තාකරණ මෙවලමක්.)</span></label> <label><input type="radio" name="q20" value="C"> C. <span class="english-text">A system development life cycle.</span> <span class="sinhala-text">(පද්ධති සංවර්ධන ජීවන චක්‍රයක්.)</span></label> <label><input type="radio" name="q20" value="D"> D. <span class="english-text">An Information System (IS).</span> <span class="sinhala-text">(තොරතුරු පද්ධතියක් (IS).)</span></label> </div> <div class="result" id="r20"></div> <div class="solution" id="s20">Solution: <span class="english-text">D. An Information System (IS).</span> <span class="sinhala-text">පිළිතුර: D. තොරතුරු පද්ධතියක් (IS).</span></div> </div>
+            <div class="question-block" id="q21"> <h3 class="english-text">21. What component of an IS is exemplified by the **sales team** using a CRM system to make decisions?</h3> <span class="sinhala-text">21. CRM පද්ධතියක් භාවිතයෙන් තීරණ ගන්නා **අලෙවි කණ්ඩායම** උදාහරණය වන්නේ IS හි කුමන සංරචකයද?</span> <div class="mcq-option"> <label><input type="radio" name="q21" value="A"> A. <span class="english-text">Hardware</span> <span class="sinhala-text">(දෘඪාංග)</span></label> <label><input type="radio" name="q21" value="B"> B. <span class="english-text">Data</span> <span class="sinhala-text">(දත්ත)</span></label> <label><input type="radio" name="q21" value="C"> C. <span class="english-text">People</span> <span class="sinhala-text">(මිනිසුන්)</span></label> <label><input type="radio" name="q21" value="D"> D. <span class="english-text">Networks</span> <span class="sinhala-text">(ජාල)</span></label> </div> <div class="result" id="r21"></div> <div class="solution" id="s21">Solution: <span class="english-text">C. People.</span> <span class="sinhala-text">පිළිතුර: C. මිනිසුන්.</span></div> </div>
+            <div class="question-block" id="q22"> <h3 class="english-text">22. A library specifying that it needs a feature to track book check-in/out dates is an example from which SDLC stage?</h3> <span class="sinhala-text">22. පොත් ඇතුළු කිරීමේ/පිටකිරීමේ දින සොයා ගැනීමට විශේෂාංගයක් අවශ්‍ය බව පුස්තකාලයක් සඳහන් කිරීම SDLC හි කුමන අදියරට උදාහරණයක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q22" value="A"> A. <span class="english-text">Coding</span> <span class="sinhala-text">(කේතකරණය)</span></label> <label><input type="radio" name="q22" value="B"> B. <span class="english-text">Requirements Identification</span> <span class="sinhala-text">(අවශ්‍යතා හඳුනා ගැනීම)</span></label> <label><input type="radio" name="q22" value="C"> C. <span class="english-text">Deployment</span> <span class="sinhala-text">(යෙදවීම)</span></label> <label><input type="radio" name="q22" value="D"> D. <span class="english-text">Maintenance</span> <span class="sinhala-text">(නඩත්තු කිරීම)</span></label> </div> <div class="result" id="r22"></div> <div class="solution" id="s22">Solution: <span class="english-text">B. Requirements Identification.</span> <span class="sinhala-text">පිළිතුර: B. අවශ්‍යතා හඳුනා ගැනීම.</span></div> </div>
+            
+            <div class="question-block" id="q23">
+                <h3 class="english-text">23. Which phase is primarily concerned with determining the "what" (system requirements)?</h3>
+                <span class="sinhala-text">23. "කුමක්ද" (පද්ධති අවශ්‍යතා) තීරණය කිරීම ප්‍රධාන වශයෙන් අදාළ වන්නේ කුමන අදියරටද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q23" value="A"> A. <span class="english-text">Requirements Identification</span> <span class="sinhala-text">(අවශ්‍යතා හඳුනා ගැනීම)</span></label>
+                    <label><input type="radio" name="q23" value="B"> B. <span class="english-text">Designing the solution</span> <span class="sinhala-text">(විසඳුම සැලසුම් කිරීම)</span></label>
+                    <label><input type="radio" name="q23" value="C"> C. <span class="english-text">Coding of the solution</span> <span class="sinhala-text">(විසඳුම කේතනය කිරීම)</span></label>
+                    <label><input type="radio" name="q23" value="D"> D. <span class="english-text">Deployment of the system</span> <span class="sinhala-text">(පද්ධතිය යෙදවීම)</span></label>
+                </div>
+                <div class="result" id="r23"></div>
+                <div class="solution" id="s23">Solution: <span class="english-text">A. Requirements Identification.</span> <span class="sinhala-text">පිළිතුර: A. අවශ්‍යතා හඳුනා ගැනීම.</span></div>
+            </div>
+            
+            <div class="question-block" id="q24">
+                <h3 class="english-text">24. The process of converting the design specifications into executable code is known as:</h3>
+                <span class="sinhala-text">24. සැලසුම් පිරිවිතරයන් ක්‍රියාත්මක කළ හැකි කේත බවට පරිවර්තනය කිරීමේ ක්‍රියාවලිය කුමක් ලෙස හැඳින්වේද?</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q24" value="A"> A. <span class="english-text">Debugging</span> <span class="sinhala-text">(දෝෂ නිවැරදි කිරීම)</span></label>
+                    <label><input type="radio" name="q24" value="B"> B. <span class="english-text">Testing</span> <span class="sinhala-text">(පරීක්ෂා කිරීම)</span></label>
+                    <label><input type="radio" name="q24" value="C"> C. <span class="english-text">Deployment</span> <span class="sinhala-text">(යෙදවීම)</span></label>
+                    <label><input type="radio" name="q24" value="D"> D. <span class="english-text">Coding</span> <span class="sinhala-text">(කේතනය කිරීම)</span></label>
+                </div>
+                <div class="result" id="r24"></div>
+                <div class="solution" id="s24">Solution: <span class="english-text">D. Coding.</span> <span class="sinhala-text">පිළිතුර: D. කේතනය කිරීම.</span></div>
+            </div>
+
+            <div class="question-block" id="q25"> <h3 class="english-text">25. What is the main drawback of the V-Model compared to the Waterfall Model?</h3> <span class="sinhala-text">25. දිය ඇල්ල ආකෘතිය හා සසඳන විට වී-ආකෘතියේ ප්‍රධාන අවාසිය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q25" value="A"> A. <span class="english-text">Less emphasis on testing.</span> <span class="sinhala-text">(පරීක්ෂා කිරීම කෙරෙහි අඩු අවධානයක්.)</span></label> <label><input type="radio" name="q25" value="B"> B. <span class="english-text">More documentation and overhead.</span> <span class="sinhala-text">(වැඩි ලේඛනගත කිරීමක් සහ වැඩ අධික වීමක්.)</span></label> <label><input type="radio" name="q25" value="C"> C. <span class="english-text">Does not allow parallel development.</span> <span class="sinhala-text">(සමාන්තර සංවර්ධනයට ඉඩ නොදෙයි.)</span></label> <label><input type="radio" name="q25" value="D"> D. <span class="english-text">Changes are easy to incorporate.</span> <span class="sinhala-text">(වෙනස්කම් ඇතුළත් කිරීම පහසුය.)</span></label> </div> <div class="result" id="r25"></div> <div class="solution" id="s25">Solution: <span class="english-text">B. More documentation and overhead.</span> <span class="sinhala-text">පිළිතුර: B. වැඩි ලේඛනගත කිරීමක් සහ වැඩ අධික වීමක්.</span></div> </div>
+            <div class="question-block" id="q26"> <h3 class="english-text">26. Which SDLC model is best for projects where requirements are highly likely to change and constant user feedback is needed?</h3> <span class="sinhala-text">26. අවශ්‍යතා නිරන්තරයෙන් වෙනස් වීමට ඉඩ ඇති සහ අඛණ්ඩ පරිශීලක ප්‍රතිපෝෂණ අවශ්‍ය ව්‍යාපෘති සඳහා වඩාත් සුදුසු SDLC ආකෘතිය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q26" value="A"> A. <span class="english-text">Agile Model</span> <span class="sinhala-text">(ඇජයිල් ආකෘතිය)</span></label> <label><input type="radio" name="q26" value="B"> B. <span class="english-text">Waterfall Model</span> <span class="sinhala-text">(දිය ඇල්ල ආකෘතිය)</span></label> <label><input type="radio" name="q26" value="C"> C. <span class="english-text">V-Model</span> <span class="sinhala-text">(වී-ආකෘතිය)</span></label> <label><input type="radio" name="q26" value="D"> D. <span class="english-text">Direct Conversion</span> <span class="sinhala-text">(සෘජු පරිවර්තනය)</span></label> </div> <div class="result" id="r26"></div> <div class="solution" id="s26">Solution: <span class="english-text">A. Agile Model.</span> <span class="sinhala-text">පිළිතුර: A. ඇජයිල් ආකෘතිය.</span></div> </div>
+            <div class="question-block" id="q27"> <h3 class="english-text">27. In the spiral model, each loop around the spiral represents a:</h3> <span class="sinhala-text">27. ස්පයිරල් ආකෘතියේ, ස්පයිරලය වටා ඇති එක් එක් පුඩුව නියෝජනය කරන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q27" value="A"> A. <span class="english-text">Design specification</span> <span class="sinhala-text">(සැලසුම් පිරිවිතර)</span></label> <label><input type="radio" name="q27" value="B"> B. <span class="english-text">Deployment checklist</span> <span class="sinhala-text">(යෙදවීමේ පිරික්සුම් ලැයිස්තුව)</span></label> <label><input type="radio" name="q27" value="C"> C. <span class="english-text">Phase/Risk analysis cycle</span> <span class="sinhala-text">(අදියර/අවදානම් විශ්ලේෂණ චක්‍රය)</span></label> <label><input type="radio" name="q27" value="D"> D. <span class="english-text">A major security update</span> <span class="sinhala-text">(ප්‍රධාන ආරක්ෂක යාවත්කාලීනයක්)</span></label> </div> <div class="result" id="r27"></div> <div class="solution" id="s27">Solution: <span class="english-text">C. Phase/Risk analysis cycle.</span> <span class="sinhala-text">පිළිතුර: C. අදියර/අවදානම් විශ්ලේෂණ චක්‍රය.</span></div> </div>
+            <div class="question-block" id="q28"> <h3 class="english-text">28. What is the purpose of **User Acceptance Testing (UAT)**?</h3> <span class="sinhala-text">28. **පරිශීලක පිළිගැනීමේ පරීක්ෂණයේ (UAT)** අරමුණ කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q28" value="A"> A. <span class="english-text">To test individual code blocks.</span> <span class="sinhala-text">(තනි කේත කොටස් පරීක්ෂා කිරීමට.)</span></label> <label><input type="radio" name="q28" value="B"> B. <span class="english-text">To ensure the system meets end-user requirements.</span> <span class="sinhala-text">(පද්ධතිය අවසාන පරිශීලක අවශ්‍යතා සපුරාලන බවට සහතික කිරීමට.)</span></label> <label><input type="radio" name="q28" value="C"> C. <span class="english-text">To check hardware connectivity.</span> <span class="sinhala-text">(දෘඪාංග සම්බන්ධතාවය පරීක්ෂා කිරීමට.)</span></label> <label><input type="radio" name="q28" value="D"> D. <span class="english-text">To document the system architecture.</span> <span class="sinhala-text">(පද්ධති ගෘහනිර්මාණ ශිල්පය ලේඛනගත කිරීමට.)</span></label> </div> <div class="result" id="r28"></div> <div class="solution" id="s28">Solution: <span class="english-text">B. To ensure the system meets end-user requirements.</span> <span class="sinhala-text">පිළිතුර: B. පද්ධතිය අවසාන පරිශීලක අවශ්‍යතා සපුරාලන බවට සහතික කිරීමට.</span></div> </div>
+            <div class="question-block" id="q29"> <h3 class="english-text">29. Which IS component includes the **database, tables, and stored information**?</h3> <span class="sinhala-text">29. **දත්ත සමුදාය, වගු සහ ගබඩා කර ඇති තොරතුරු** ඇතුළත් වන IS සංරචකය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q29" value="A"> A. <span class="english-text">Data</span> <span class="sinhala-text">(දත්ත)</span></label> <label><input type="radio" name="q29" value="B"> B. <span class="english-text">Software</span> <span class="sinhala-text">(මෘදුකාංග)</span></label> <label><input type="radio" name="q29" value="C"> C. <span class="english-text">Networks</span> <span class="sinhala-text">(ජාල)</span></label> <label><input type="radio" name="q29" value="D"> D. <span class="english-text">People</span> <span class="sinhala-text">(මිනිසුන්)</span></label> </div> <div class="result" id="r29"></div> <div class="solution" id="s29">Solution: <span class="english-text">A. Data.</span> <span class="sinhala-text">පිළිතුර: A. දත්ත.</span></div> </div>
+            <div class="question-block" id="q30"> <h3 class="english-text">30. Which type of maintenance involves fixing defects discovered after deployment?</h3> <span class="sinhala-text">30. යෙදවීමෙන් පසු සොයාගත් දෝෂ නිවැරදි කිරීම ඇතුළත් වන නඩත්තු වර්ගය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q30" value="A"> A. <span class="english-text">Adaptive</span> <span class="sinhala-text">(අනුවර්තන)</span></label> <label><input type="radio" name="q30" value="B"> B. <span class="english-text">Perfective</span> <span class="sinhala-text">(පරිපූර්ණ)</span></label> <label><input type="radio" name="q30" value="C"> C. <span class="english-text">Preventive</span> <span class="sinhala-text">(වැළැක්වීමේ)</span></label> <label><input type="radio" name="q30" value="D"> D. <span class="english-text">Corrective</span> <span class="sinhala-text">(නිවැරදි කිරීමේ)</span></label> </div> <div class="result" id="r30"></div> <div class="solution" id="s30">Solution: <span class="english-text">D. Corrective.</span> <span class="sinhala-text">පිළිතුර: D. නිවැරදි කිරීමේ.</span></div> </div>
+            <div class="question-block" id="q31"> <h3 class="english-text">31. A **prototype** is a working model created during which SDLC process?</h3> <span class="sinhala-text">31. **මූලාකෘතියක් (Prototype)** යනු SDLC ක්‍රියාවලියේදී නිර්මාණය කරන ලද ක්‍රියාකාරී ආකෘතියකි.</span> <div class="mcq-option"> <label><input type="radio" name="q31" value="A"> A. <span class="english-text">Waterfall Model</span> <span class="sinhala-text">(දිය ඇල්ල ආකෘතිය)</span></label> <label><input type="radio" name="q31" value="B"> B. <span class="english-text">Prototyping Model</span> <span class="sinhala-text">(මූලාකෘති ආකෘතිය)</span></label> <label><input type="radio" name="q31" value="C"> C. <span class="english-text">V-Model</span> <span class="sinhala-text">(වී-ආකෘතිය)</span></label> <label><input type="radio" name="q31" value="D"> D. <span class="english-text">Maintenance Phase</span> <span class="sinhala-text">(නඩත්තු අදියර)</span></label> </div> <div class="result" id="r31"></div> <div class="solution" id="s31">Solution: <span class="english-text">B. Prototyping Model.</span> <span class="sinhala-text">පිළිතුර: B. මූලාකෘති ආකෘතිය.</span></div> </div>
+            <div class="question-block" id="q32"> <h3 class="english-text">32. Which of these is a **non-functional requirement**?</h3> <span class="sinhala-text">32. මෙයින් **ක්‍රියාකාරී නොවන අවශ්‍යතාවයක්** වන්නේ කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q32" value="A"> A. <span class="english-text">The system must allow login.</span> <span class="sinhala-text">(පද්ධතියට ලොග් වීමට ඉඩ දිය යුතුය.)</span></label> <label><input type="radio" name="q32" value="B"> B. <span class="english-text">The system must generate a report.</span> <span class="sinhala-text">(පද්ධතිය වාර්තාවක් ජනනය කළ යුතුය.)</span></label> <label><input type="radio" name="q32" value="C"> C. <span class="english-text">The system must load pages in under 3 seconds.</span> <span class="sinhala-text">(පද්ධතිය තත්පර 3කට අඩු කාලයකින් පිටු පූරණය කළ යුතුය.)</span></label> <label><input type="radio" name="q32" value="D"> D. <span class="english-text">The system must store customer data.</span> <span class="sinhala-text">(පද්ධතිය පාරිභෝගික දත්ත ගබඩා කළ යුතුය.)</span></label> </div> <div class="result" id="r32"></div> <div class="solution" id="s32">Solution: <span class="english-text">C. The system must load pages in under 3 seconds. (Relates to performance, not functionality).</span> <span class="sinhala-text">පිළිතුර: C. පද්ධතිය තත්පර 3කට අඩු කාලයකින් පිටු පූරණය කළ යුතුය.</span></div> </div>
+            <div class="question-block" id="q33"> <h3 class="english-text">33. What is the purpose of **Integration Testing**?</h3> <span class="sinhala-text">33. **ඒකාබද්ධ කිරීමේ පරීක්ෂණයේ (Integration Testing)** අරමුණ කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q33" value="A"> A. <span class="english-text">Test individual components.</span> <span class="sinhala-text">(තනි සංරචක පරීක්ෂා කිරීම.)</span></label> <label><input type="radio" name="q33" value="B"> B. <span class="english-text">Verify system performance.</span> <span class="sinhala-text">(පද්ධති කාර්ය සාධනය තහවුරු කිරීම.)</span></label> <label><input type="radio" name="q33" value="C"> C. <span class="english-text">Test the entire system with users.</span> <span class="sinhala-text">(පරිශීලකයින් සමඟ සම්පූර්ණ පද්ධතිය පරීක්ෂා කිරීම.)</span></label> <label><input type="radio" name="q33" value="D"> D. <span class="english-text">Verify modules work together as a group.</span> <span class="sinhala-text">(මොඩියුල කණ්ඩායමක් ලෙස එකට ක්‍රියා කරන බව තහවුරු කිරීම.)</span></label> </div> <div class="result" id="r33"></div> <div class="solution" id="s33">Solution: <span class="english-text">D. Verify modules work together as a group.</span> <span class="sinhala-text">පිළිතුර: D. මොඩියුල කණ්ඩායමක් ලෙස එකට ක්‍රියා කරන බව තහවුරු කිරීම.</span></div> </div>
+            <div class="question-block" id="q34"> <h3 class="english-text">34. When switching to a new system, the process of running both the old and new systems simultaneously for a period is called:</h3> <span class="sinhala-text">34. නව පද්ධතියකට මාරුවීමේදී, පැරණි සහ නව පද්ධති දෙකම එකවර ක්‍රියාත්මක කිරීමේ ක්‍රියාවලිය හැඳින්වෙන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q34" value="A"> A. <span class="english-text">Direct conversion</span> <span class="sinhala-text">(සෘජු පරිවර්තනය)</span></label> <label><input type="radio" name="q34" value="B"> B. <span class="english-text">Parallel conversion</span> <span class="sinhala-text">(සමාන්තර පරිවර්තනය)</span></label> <label><input type="radio" name="q34" value="C"> C. <span class="english-text">Phased conversion</span> <span class="sinhala-text">(අදියර පරිවර්තනය)</span></label> <label><input type="radio" name="q34" value="D"> D. <span class="english-text">Pilot conversion</span> <span class="sinhala-text">(නියමු පරිවර්තනය)</span></label> </div> <div class="result" id="r34"></div> <div class="solution" id="s34">Solution: <span class="english-text">B. Parallel conversion.</span> <span class="sinhala-text">පිළිතුර: B. සමාන්තර පරිවර්තනය.</span></div> </div>
+            <div class="question-block" id="q35"> <h3 class="english-text">35. The 'P' in the acronym RAD (Rapid Application Development) stands for:</h3> <span class="sinhala-text">35. RAD (Rapid Application Development) හි 'P' අකුරෙන් නියෝජනය කරන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q35" value="A"> A. <span class="english-text">Programming</span> <span class="sinhala-text">(වැඩසටහන්කරණය)</span></label> <label><input type="radio" name="q35" value="B"> B. <span class="english-text">Planning</span> <span class="sinhala-text">(සැලසුම් කිරීම)</span></label> <label><input type="radio" name="q35" value="C"> C. <span class="english-text">Prototyping</span> <span class="sinhala-text">(මූලාකෘතිකරණය)</span></label> <label><input type="radio" name="q35" value="D"> D. <span class="english-text">Personnel</span> <span class="sinhala-text">(කාර්ය මණ්ඩලය)</span></label> </div> <div class="result" id="r35"></div> <div class="solution" id="s35">Solution: <span class="english-text">C. Prototyping.</span> <span class="sinhala-text">පිළිතුර: C. මූලාකෘතිකරණය.</span></div> </div>
+            <div class="question-block" id="q36"> <h3 class="english-text">36. What is the role of a **System Analyst** in the SDLC?</h3> <span class="sinhala-text">36. SDLC හි **පද්ධති විශ්ලේෂකයෙකුගේ** කාර්යභාරය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q36" value="A"> A. <span class="english-text">To write all the program code.</span> <span class="sinhala-text">(සියලුම වැඩසටහන් කේතය ලිවීමට.)</span></label> <label><input type="radio" name="q36" value="B"> B. <span class="english-text">To perform unit testing exclusively.</span> <span class="sinhala-text">(ඒකක පරීක්ෂණ පමණක් සිදු කිරීමට.)</span></label> <label><input type="radio" name="q36" value="C"> C. <span class="english-text">To provide security patches.</span> <span class="sinhala-text">(ආරක්ෂක පැච් සැපයීමට.)</span></label> <label><input type="radio" name="q36" value="D"> D. <span class="english-text">To act as a bridge between business users and developers.</span> <span class="sinhala-text">(ව්‍යාපාරික පරිශීලකයින් සහ සංවර්ධකයින් අතර පාලමක් ලෙස ක්‍රියා කිරීමට.)</span></label> </div> <div class="result" id="r36"></div> <div class="solution" id="s36">Solution: <span class="english-text">D. To act as a bridge between business users and developers.</span> <span class="sinhala-text">පිළිතුර: D. ව්‍යාපාරික පරිශීලකයින් සහ සංවර්ධකයින් අතර පාලමක් ලෙස ක්‍රියා කිරීමට.</span></div> </div>
+            <div class="question-block" id="q37"> <h3 class="english-text">37. Which IS component includes servers, desktops, and mobile devices?</h3> <span class="sinhala-text">37. සේවාදායක, ඩෙස්ක්ටොප් සහ ජංගම උපාංග ඇතුළත් IS සංරචකය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q37" value="A"> A. <span class="english-text">People</span> <span class="sinhala-text">(මිනිසුන්)</span></label> <label><input type="radio" name="q37" value="B"> B. <span class="english-text">Hardware</span> <span class="sinhala-text">(දෘඪාංග)</span></label> <label><input type="radio" name="q37" value="C"> C. <span class="english-text">Software</span> <span class="sinhala-text">(මෘදුකාංග)</span></label> <label><input type="radio" name="q37" value="D"> D. <span class="english-text">Data</span> <span class="sinhala-text">(දත්ත)</span></label> </div> <div class="result" id="r37"></div> <div class="solution" id="s37">Solution: <span class="english-text">B. Hardware.</span> <span class="sinhala-text">පිළිතුර: B. දෘඪාංග.</span></div> </div>
+            <div class="question-block" id="q38"> <h3 class="english-text">38. What happens during the **Feasibility Study**?</h3> <span class="sinhala-text">38. **ශක්‍යතා අධ්‍යයනයේදී** සිදුවන්නේ කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q38" value="A"> A. <span class="english-text">Determine if the project is worth investing in.</span> <span class="sinhala-text">(ව්‍යාපෘතිය ආයෝජනය කිරීමට වටිනවාද යන්න තීරණය කිරීම.)</span></label> <label><input type="radio" name="q38" value="B"> B. <span class="english-text">The main code modules are written.</span> <span class="sinhala-text">(ප්‍රධාන කේත මොඩියුල ලියා ඇත.)</span></label> <label><input type="radio" name="q38" value="C"> C. <span class="english-text">The end users are trained.</span> <span class="sinhala-text">(අවසාන පරිශීලකයින් පුහුණු කරනු ලැබේ.)</span></label> <label><input type="radio" name="q38" value="D"> D. <span class="english-text">Only security vulnerabilities are fixed.</span> <span class="sinhala-text">(ආරක්ෂක අවදානම් පමණක් නිවැරදි කරනු ලැබේ.)</span></label> </div> <div class="result" id="r38"></div> <div class="solution" id="s38">Solution: <span class="english-text">A. Determine if the project is worth investing in.</span> <span class="sinhala-text">පිළිතුර: A. ව්‍යාපෘතිය ආයෝජනය කිරීමට වටිනවාද යන්න තීරණය කිරීම.</span></div> </div>
+            <div class="question-block" id="q39"> <h3 class="english-text">39. Which metric is used to measure the quality of code written?</h3> <span class="sinhala-text">39. ලියන ලද කේතයේ ගුණාත්මකභාවය මැනීමට භාවිතා කරන මෙට්‍රික් එක කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q39" value="A"> A. <span class="english-text">Deployment speed</span> <span class="sinhala-text">(යෙදවීමේ වේගය)</span></label> <label><input type="radio" name="q39" value="B"> B. <span class="english-text">User satisfaction rating</span> <span class="sinhala-text">(පරිශීලක තෘප්තිමත් ශ්‍රේණිගත කිරීම)</span></label> <label><input type="radio" name="q39" value="C"> C. <span class="english-text">Project budget variance</span> <span class="sinhala-text">(ව්‍යාපෘති අයවැය විචලනය)</span></label> <label><input type="radio" name="q39" value="D"> D. <span class="english-text">Code maintainability</span> <span class="sinhala-text">(කේතය නඩත්තු කිරීමේ හැකියාව)</span></label> </div> <div class="result" id="r39"></div> <div class="solution" id="s39">Solution: <span class="english-text">D. Code maintainability.</span> <span class="sinhala-text">පිළිතුර: D. කේතය නඩත්තු කිරීමේ හැකියාව.</span></div> </div>
+            <div class="question-block" id="q40"> <h3 class="english-text">40. The process of correcting minor defects or errors in the system after deployment is called:</h3> <span class="sinhala-text">40. යෙදවීමෙන් පසු පද්ධතියේ ඇති සුළු දෝෂ හෝ වැරදි නිවැරදි කිරීමේ ක්‍රියාවලිය හැඳින්වෙන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q40" value="A"> A. <span class="english-text">Adaptive maintenance</span> <span class="sinhala-text">(අනුවර්තන නඩත්තුව)</span></label> <label><input type="radio" name="q40" value="B"> B. <span class="english-text">Perfective maintenance</span> <span class="sinhala-text">(පරිපූර්ණ නඩත්තුව)</span></label> <label><input type="radio" name="q40" value="C"> C. <span class="english-text">Corrective maintenance</span> <span class="sinhala-text">(නිවැරදි කිරීමේ නඩත්තුව)</span></label> <label><input type="radio" name="q40" value="D"> D. <span class="english-text">Preventive maintenance</span> <span class="sinhala-text">(වැළැක්වීමේ නඩත්තුව)</span></label> </div> <div class="result" id="r40"></div> <div class="solution" id="s40">Solution: <span class="english-text">C. Corrective maintenance.</span> <span class="sinhala-text">පිළිතුර: C. නිවැරදි කිරීමේ නඩත්තුව.</span></div> </div>
+            <div class="question-block" id="q41"> <h3 class="english-text">41. A **Gantt Chart** is a tool often used during which phase?</h3> <span class="sinhala-text">41. **ගැන්ට් සටහනක් (Gantt Chart)** බොහෝ විට භාවිතා කරන්නේ කුමන අදියරේදීද?</span> <div class="mcq-option"> <label><input type="radio" name="q41" value="A"> A. <span class="english-text">Coding</span> <span class="sinhala-text">(කේතකරණය)</span></label> <label><input type="radio" name="q41" value="B"> B. <span class="english-text">Planning/Requirements</span> <span class="sinhala-text">(සැලසුම්කරණය/අවශ්‍යතා)</span></label> <label><input type="radio" name="q41" value="C"> C. <span class="english-text">Testing</span> <span class="sinhala-text">(පරීක්ෂා කිරීම)</span></label> <label><input type="radio" name="q41" value="D"> D. <span class="english-text">Maintenance</span> <span class="sinhala-text">(නඩත්තු කිරීම)</span></label> </div> <div class="result" id="r41"></div> <div class="solution" id="s41">Solution: <span class="english-text">B. Planning/Requirements.</span> <span class="sinhala-text">පිළිතුර: B. සැලසුම්කරණය/අවශ්‍යතා.</span></div> </div>
+            <div class="question-block" id="q42"> <h3 class="english-text">42. What defines the user interface layout and navigation flow?</h3> <span class="sinhala-text">42. පරිශීලක අතුරුමුහුණතේ සැකැස්ම සහ සංචාලන ප්‍රවාහය නිර්වචනය කරන්නේ කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q42" value="A"> A. <span class="english-text">Source Code</span> <span class="sinhala-text">(මූලාශ්‍ර කේතය)</span></label> <label><input type="radio" name="q42" value="B"> B. <span class="english-text">Unit Tests</span> <span class="sinhala-text">(ඒකක පරීක්ෂණ)</span></label> <label><input type="radio" name="q42" value="C"> C. <span class="english-text">Wireframes/UI Design</span> <span class="sinhala-text">(වයර්ෆ්‍රේම්/UI නිර්මාණය)</span></label> <label><input type="radio" name="q42" value="D"> D. <span class="english-text">System Deployment Checklist</span> <span class="sinhala-text">(පද්ධති යෙදවීමේ පිරික්සුම් ලැයිස්තුව)</span></label> </div> <div class="result" id="r42"></div> <div class="solution" id="s42">Solution: <span class="english-text">C. Wireframes/UI Design.</span> <span class="sinhala-text">පිළිතුර: C. වයර්ෆ්‍රේම්/UI නිර්මාණය.</span></div> </div>
+            <div class="question-block" id="q43"> <h3 class="english-text">43. The highest level of testing, performed by actual clients/users, is:</h3> <span class="sinhala-text">43. සත්‍ය සේවාදායකයින්/පරිශීලකයින් විසින් සිදු කරනු ලබන ඉහළම මට්ටමේ පරීක්ෂණය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q43" value="A"> A. <span class="english-text">Unit Testing</span> <span class="sinhala-text">(ඒකක පරීක්ෂණය)</span></label> <label><input type="radio" name="q43" value="B"> B. <span class="english-text">Integration Testing</span> <span class="sinhala-text">(ඒකාබද්ධ කිරීමේ පරීක්ෂණය)</span></label> <label><input type="radio" name="q43" value="C"> C. <span class="english-text">System Testing</span> <span class="sinhala-text">(පද්ධති පරීක්ෂණය)</span></label> <label><input type="radio" name="q43" value="D"> D. <span class="english-text">User Acceptance Testing (UAT)</span> <span class="sinhala-text">(පරිශීලක පිළිගැනීමේ පරීක්ෂණය)</span></label> </div> <div class="result" id="r43"></div> <div class="solution" id="s43">Solution: <span class="english-text">D. User Acceptance Testing (UAT).</span> <span class="sinhala-text">පිළිතුර: D. පරිශීලක පිළිගැනීමේ පරීක්ෂණය.</span></div> </div>
+            <div class="question-block" id="q44"> <h3 class="english-text">44. A benefit of the **Agile Model** is:</h3> <span class="sinhala-text">44. **ඇජයිල් ආකෘතියේ** වාසියක් වන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q44" value="A"> A. <span class="english-text">Rapid and continuous delivery of working software.</span> <span class="sinhala-text">(ක්‍රියාකාරී මෘදුකාංග වේගවත් හා අඛණ්ඩව භාරදීම.)</span></label> <label><input type="radio" name="q44" value="B"> B. <span class="english-text">Complete and thorough documentation before coding.</span> <span class="sinhala-text">(කේතකරණයට පෙර සම්පූර්ණ හා සවිස්තරාත්මක ලේඛනගත කිරීම.)</span></label> <label><input type="radio" name="q44" value="C"> C. <span class="english-text">Very low risk for fixed-budget projects.</span> <span class="sinhala-text">(ස්ථාවර අයවැය ව්‍යාපෘති සඳහා ඉතා අඩු අවදානමක්.)</span></label> <label><input type="radio" name="q44" value="D"> D. <span class="english-text">Minimal customer involvement required.</span> <span class="sinhala-text">(අවම පාරිභෝගික සහභාගීත්වය අවශ්‍ය වීම.)</span></label> </div> <div class="result" id="r44"></div> <div class="solution" id="s44">Solution: <span class="english-text">A. Rapid and continuous delivery of working software.</span> <span class="sinhala-text">පිළිතුර: A. ක්‍රියාකාරී මෘදුකාංග වේගවත් හා අඛණ්ඩව භාරදීම.</span></div> </div>
+            <div class="question-block" id="q45"> <h3 class="english-text">45. The stage where security vulnerability assessments are typically conducted is:</h3> <span class="sinhala-text">45. ආරක්ෂක අවදානම් තක්සේරු කිරීම් සාමාන්‍යයෙන් සිදු කරන අදියර වන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q45" value="A"> A. <span class="english-text">Requirements</span> <span class="sinhala-text">(අවශ්‍යතා)</span></label> <label><input type="radio" name="q45" value="B"> B. <span class="english-text">Design</span> <span class="sinhala-text">(සැලසුම්)</span></label> <label><input type="radio" name="q45" value="C"> C. <span class="english-text">Testing</span> <span class="sinhala-text">(පරීක්ෂා කිරීම)</span></label> <label><input type="radio" name="q45" value="D"> D. <span class="english-text">Deployment</span> <span class="sinhala-text">(යෙදවීම)</span></label> </div> <div class="result" id="r45"></div> <div class="solution" id="s45">Solution: <span class="english-text">C. Testing.</span> <span class="sinhala-text">පිළිතුර: C. පරීක්ෂා කිරීම.</span></div> </div>
+            <div class="question-block" id="q46"> <h3 class="english-text">46. Which document is the primary output of the **Requirements Identification** phase?</h3> <span class="sinhala-text">46. **අවශ්‍යතා හඳුනා ගැනීමේ** අදියරේ ප්‍රාථමික ප්‍රතිදානය වන ලේඛනය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q46" value="A"> A. <span class="english-text">Source Code Repository</span> <span class="sinhala-text">(මූලාශ්‍ර කේත ගබඩාව)</span></label> <label><input type="radio" name="q46" value="B"> B. <span class="english-text">Software Requirements Specification (SRS)</span> <span class="sinhala-text">(මෘදුකාංග අවශ්‍යතා පිරිවිතර)</span></label> <label><input type="radio" name="q46" value="C"> C. <span class="english-text">Final User Manual</span> <span class="sinhala-text">(අවසාන පරිශීලක අත්පොත)</span></label> <label><input type="radio" name="q46" value="D"> D. <span class="english-text">Database Dump File</span> <span class="sinhala-text">(දත්ත සමුදා ඩම්ප් ගොනුව)</span></label> </div> <div class="result" id="r46"></div> <div class="solution" id="s46">Solution: <span class="english-text">B. Software Requirements Specification (SRS).</span> <span class="sinhala-text">පිළිතුර: B. මෘදුකාංග අවශ්‍යතා පිරිවිතර.</span></div> </div>
+            <div class="question-block" id="q47"> <h3 class="english-text">47. Which conversion method is the RISKIEST as it immediately replaces the old system with the new one?</h3> <span class="sinhala-text">47. පැරණි පද්ධතිය වහාම නව පද්ධතියකින් ප්‍රතිස්ථාපනය කරන බැවින් වඩාත් අවදානම් සහිත පරිවර්තන ක්‍රමය කුමක්ද?</span> <div class="mcq-option"> <label><input type="radio" name="q47" value="A"> A. <span class="english-text">Parallel conversion</span> <span class="sinhala-text">(සමාන්තර පරිවර්තනය)</span></label> <label><input type="radio" name="q47" value="B"> B. <span class="english-text">Pilot conversion</span> <span class="sinhala-text">(නියමු පරිවර්තනය)</span></label> <label><input type="radio" name="q47" value="C"> C. <span class="english-text">Phased conversion</span> <span class="sinhala-text">(අදියර පරිවර්තනය)</span></label> <label><input type="radio" name="q47" value="D"> D. <span class="english-text">Direct conversion</span> <span class="sinhala-text">(සෘජු පරිවර්තනය)</span></label> </div> <div class="result" id="r47"></div> <div class="solution" id="s47">Solution: <span class="english-text">D. Direct conversion.</span> <span class="sinhala-text">පිළිතුර: D. සෘජු පරිවර්තනය.</span></div> </div>
+            <div class="question-block" id="q48"> <h3 class="english-text">48. The **Economic Feasibility** of a project assesses:</h3> <span class="sinhala-text">48. ව්‍යාපෘතියක **ආර්ථික ශක්‍යතාව** තක්සේරු කරන්නේ:</span> <div class="mcq-option"> <label><input type="radio" name="q48" value="A"> A. <span class="english-text">If the project is legally compliant.</span> <span class="sinhala-text">(ව්‍යාපෘතිය නීත්‍යානුකූලව අනුකූලද යන්න.)</span></label> <label><input type="radio" name="q48" value="B"> B. <span class="english-text">If the technology is available.</span> <span class="sinhala-text">(තාක්ෂණය තිබේද යන්න.)</span></label> <label><input type="radio" name="q48" value="C"> C. <span class="english-text">If the project can be completed on time.</span> <span class="sinhala-text">(ව්‍යාපෘතිය නියමිත වේලාවට සම්පූර්ණ කළ හැකිද යන්න.)</span></label> <label><input type="radio" name="q48" value="D"> D. <span class="english-text">Whether benefits outweigh the costs.</span> <span class="sinhala-text">(ප්‍රතිලාභ පිරිවැය ඉක්මවා යනවාද යන්න.)</span></label> </div> <div class="result" id="r48"></div> <div class="solution" id="s48">Solution: <span class="english-text">D. Whether benefits outweigh the costs.</span> <span class="sinhala-text">පිළිතුර: D. ප්‍රතිලාභ පිරිවැය ඉක්මවා යනවාද යන්න.</span></div> </div>
+            <div class="question-block" id="q49"> <h3 class="english-text">49. In the **V-Model**, System Testing verifies the requirements defined during the:</h3> <span class="sinhala-text">49. **V-ආකෘතියේදී**, පද්ධති පරීක්ෂණය මගින් තහවුරු කරන්නේ කුමන අවධියේදී නිර්වචනය කරන ලද අවශ්‍යතාද?</span> <div class="mcq-option"> <label><input type="radio" name="q49" value="A"> A. <span class="english-text">Unit Testing</span> <span class="sinhala-text">(ඒකක පරීක්ෂණය)</span></label> <label><input type="radio" name="q49" value="B"> B. <span class="english-text">High-Level Design</span> <span class="sinhala-text">(ඉහළ මට්ටමේ සැලසුම්)</span></label> <label><input type="radio" name="q49" value="C"> C. <span class="english-text">System Requirements Specification</span> <span class="sinhala-text">(පද්ධති අවශ්‍යතා පිරිවිතර)</span></label> <label><input type="radio" name="q49" value="D"> D. <span class="english-text">Coding Phase</span> <span class="sinhala-text">(කේතකරණ අදියර)</span></label> </div> <div class="result" id="r49"></div> <div class="solution" id="s49">Solution: <span class="english-text">C. System Requirements Specification.</span> <span class="sinhala-text">පිළිතුර: C. පද්ධති අවශ්‍යතා පිරිවිතර.</span></div> </div>
+            
+            <div class="question-block" id="q50">
+                <h3 class="english-text">50. The SDLC is a structured process used to plan, design, test, and deploy an information system. Its main purpose is to ensure:</h3>
+                <span class="sinhala-text">50. SDLC යනු තොරතුරු පද්ධතියක් සැලසුම් කිරීමට, නිර්මාණය කිරීමට, පරීක්ෂා කිරීමට සහ යෙදවීමට භාවිතා කරන ව්‍යුහගත ක්‍රියාවලියකි. එහි ප්‍රධාන අරමුණ වන්නේ සහතික කිරීමයි:</span>
+                <div class="mcq-option">
+                    <label><input type="radio" name="q50" value="A"> A. <span class="english-text">That development is performed by a single individual.</span> <span class="sinhala-text">(සංවර්ධනය තනි පුද්ගලයෙකු විසින් සිදු කරන බව.)</span></label>
+                    <label><input type="radio" name="q50" value="B"> B. <span class="english-text">That hardware costs are minimized.</span> <span class="sinhala-text">(දෘඪාංග පිරිවැය අවම කරන බව.)</span></label>
+                    <label><input type="radio" name="q50" value="C"> C. <span class="english-text">That development is efficient, on time, and meets all user requirements.</span> <span class="sinhala-text">(සංවර්ධනය කාර්යක්ෂම, නියමිත වේලාවට සහ සියලු පරිශීලක අවශ්‍යතා සපුරාලන බව.)</span></label>
+                    <label><input type="radio" name="q50" value="D"> D. <span class="english-text">That the system is immediately replaced after deployment.</span> <span class="sinhala-text">(යෙදවීමෙන් පසු පද්ධතිය වහාම ප්‍රතිස්ථාපනය කරන බව.)</span></label>
+                </div>
+                <div class="result" id="r50"></div>
+                <div class="solution" id="s50">Solution: <span class="english-text">C. That development is efficient, on time, and meets all user requirements.</span> <span class="sinhala-text">පිළිතුර: C. සංවර්ධනය කාර්යක්ෂම, නියමිත වේලාවට සහ සියලු පරිශීලක අවශ්‍යතා සපුරාලන බව.</span></div>
+            </div>
+
+
+            <h2 class="english-ui">II. Structured Questions (30)</h2>
+            <h2 class="sinhala-ui">II. ව්‍යුහගත ප්‍රශ්න (30)</h2>
+            <hr>
+
+            <div class="question-block structured-question" id="sq1">
+                <h3 class="english-text">1. Briefly describe the System Development Life Cycle (SDLC) and its main purpose.</h3>
+                <span class="sinhala-text">1. පද්ධති සංවර්ධන ජීවන චක්‍රය (SDLC) සහ එහි ප්‍රධාන අරමුණ කෙටියෙන් විස්තර කරන්න.</span>
+                <div class="structured-answer">
+                    <textarea name="sq1-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea>
+                </div>
+                <div class="result" id="sr1"></div>
+                <div class="solution" id="ss1">Solution: <span class="english-text">The SDLC is a **structured, systematic process** used to plan, design, test, and deploy an information system. Its main purpose is to ensure that development is completed **efficiently, on time, and meets all specified user requirements**.</span> <span class="sinhala-text">පිළිතුර: SDLC යනු **ව්‍යුහගත, ක්‍රමානුකූල ක්‍රියාවලියකි** එය තොරතුරු පද්ධතියක් සැලසුම් කිරීමට, නිර්මාණය කිරීමට, පරීක්ෂා කිරීමට සහ යෙදවීමට භාවිතා කරයි. එහි ප්‍රධාන අරමුණ වන්නේ සංවර්ධනය **කාර්යක්ෂමව, නියමිත වේලාවට සහ සියලු නිශ්චිත පරිශීලක අවශ්‍යතා සපුරාලන** බවට සහතික කිරීමයි.</span></div>
+            </div>
+
+            <div class="question-block structured-question" id="sq2">
+                <h3 class="english-text">2. List the five essential components that typically make up an Information System (IS).</h3>
+                <span class="sinhala-text">2. තොරතුරු පද්ධතියක් (IS) සාමාන්‍යයෙන් සමන්විත වන අත්‍යවශ්‍ය සංරචක පහ ලැයිස්තුගත කරන්න.</span>
+                <div class="structured-answer">
+                    <textarea name="sq2-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea>
+                </div>
+                <div class="result" id="sr2"></div>
+                <div class="solution" id="ss2">Solution: <span class="english-text">**People, Hardware, Software, Data, and Networks.**</span> <span class="sinhala-text">පිළිතුර: **මිනිසුන්, දෘඪාංග, මෘදුකාංග, දත්ත, සහ ජාල.**</span></div>
+            </div>
+
+            <div class="question-block structured-question" id="sq3"> <h3 class="english-text">3. List the six core stages of the SDLC in their typical order.</h3> <span class="sinhala-text">3. SDLC හි මූලික අදියර හය සාමාන්‍ය අනුපිළිවෙලට ලැයිස්තුගත කරන්න.</span> <div class="structured-answer"> <textarea name="sq3-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr3"></div> <div class="solution" id="ss3">Solution: <span class="english-text">1. Requirements, 2. Design, 3. Coding, 4. Testing, 5. Deployment, 6. Maintenance.</span> <span class="sinhala-text">පිළිතුර: 1. අවශ්‍යතා, 2. සැලසුම්, 3. කේතකරණය, 4. පරීක්ෂා කිරීම, 5. යෙදවීම, 6. නඩත්තු කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq4"> <h3 class="english-text">4. Provide one real-world example of an Information System (IS) and mention two components used in that example.</h3> <span class="sinhala-text">4. තොරතුරු පද්ධතියක් (IS) සඳහා එක් සැබෑ ලෝක උදාහරණයක් දී, එම උදාහරණයේ භාවිතා කරන සංරචක දෙකක් සඳහන් කරන්න.</span> <div class="structured-answer"> <textarea name="sq4-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr4"></div> <div class="solution" id="ss4">Solution: <span class="english-text">Example: Customer Relationship Management (CRM) system. Components: **Software** and **People**.</span> <span class="sinhala-text">පිළිතුර: උදාහරණය: පාරිභෝගික සම්බන්ධතා කළමනාකරණ පද්ධතිය (CRM). සංරචක: **මෘදුකාංග** සහ **මිනිසුන්**.</span></div> </div>
+            <div class="question-block structured-question" id="sq5"> <h3 class="english-text">5. State the fundamental difference between the **Agile Model** and the **Waterfall Model**.</h3> <span class="sinhala-text">5. **ඇජයිල් ආකෘතිය (Agile Model)** සහ **දිය ඇල්ල ආකෘතිය (Waterfall Model)** අතර ඇති මූලික වෙනස කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq5-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr5"></div> <div class="solution" id="ss5">Solution: <span class="english-text">Waterfall is **sequential/linear** (fixed phases), while Agile is **iterative and incremental** (flexible, short cycles/sprints).</span> <span class="sinhala-text">පිළිතුර: දිය ඇල්ල ආකෘතිය **අනුක්‍රමික/රේඛීය** වේ, ඇජයිල් ආකෘතිය **පුනරාවර්තන සහ වර්ධක** වේ.</span></div> </div>
+            <div class="question-block structured-question" id="sq6"> <h3 class="english-text">6. Provide an example of a key output created during the **Designing the solution** stage.</h3> <span class="sinhala-text">6. **විසඳුම සැලසුම් කිරීම** අදියරේදී නිර්මාණය කරන ලද ප්‍රධාන ප්‍රතිදානයකට උදාහරණයක් දෙන්න.</span> <div class="structured-answer"> <textarea name="sq6-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr6"></div> <div class="solution" id="ss6">Solution: <span class="english-text">Database Schema / System Architecture Document / Wireframes.</span> <span class="sinhala-text">පිළිතුර: දත්ත සමුදා යෝජනා ක්‍රමය / පද්ධති ගෘහනිර්මාණ ශිල්පය පිළිබඳ ලේඛනය.</span></div> </div>
+            <div class="question-block structured-question" id="sq7"> <h3 class="english-text">7. State one benefit of using the Agile Model.</h3> <span class="sinhala-text">7. ඇජයිල් ආකෘතිය භාවිතා කිරීමේ එක් ප්‍රතිලාභයක් සඳහන් කරන්න.</span> <div class="structured-answer"> <textarea name="sq7-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr7"></div> <div class="solution" id="ss7">Solution: <span class="english-text">Rapid delivery of working software / Continuous customer feedback / High flexibility to changes.</span> <span class="sinhala-text">පිළිතුර: ක්‍රියාකාරී මෘදුකාංග ඉක්මනින් භාරදීම / අඛණ්ඩ පාරිභෝගික ප්‍රතිපෝෂණ.</span></div> </div>
+            <div class="question-block structured-question" id="sq8"> <h3 class="english-text">8. Define **System**.</h3> <span class="sinhala-text">8. **පද්ධතියක්** අර්ථ දක්වන්න.</span> <div class="structured-answer"> <textarea name="sq8-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr8"></div> <div class="solution" id="ss8">Solution: <span class="english-text">A group of interacting or interrelated elements that act according to a set of rules to achieve a common goal.</span> <span class="sinhala-text">පිළිතුර: පොදු ඉලක්කයක් සපුරා ගැනීම සඳහා එකට ක්‍රියා කරන අන්තර් සම්බන්ධිත මූලද්‍රව්‍ය සමූහයක්.</span></div> </div>
+            <div class="question-block structured-question" id="sq9"> <h3 class="english-text">9. What is the purpose of a **Feasibility Study**?</h3> <span class="sinhala-text">9. **ශක්‍යතා අධ්‍යයනයක** අරමුණ කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq9-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr9"></div> <div class="solution" id="ss9">Solution: <span class="english-text">To assess the viability (Technical, Economic, Operational) of a proposed project before investment.</span> <span class="sinhala-text">පිළිතුර: ආයෝජනයට පෙර යෝජිත ව්‍යාපෘතියක ශක්‍යතාව තක්සේරු කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq10"> <h3 class="english-text">10. Differentiate between a **Functional** and a **Non-functional** requirement.</h3> <span class="sinhala-text">10. **ක්‍රියාකාරී (Functional)** සහ **ක්‍රියාකාරී නොවන (Non-functional)** අවශ්‍යතාවයක් අතර වෙනස හඳුනා දෙන්න.</span> <div class="structured-answer"> <textarea name="sq10-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr10"></div> <div class="solution" id="ss10">Solution: <span class="english-text">Functional: WHAT the system must DO. Non-functional: HOW the system works (quality attributes like speed, security).</span> <span class="sinhala-text">පිළිතුර: ක්‍රියාකාරී: පද්ධතිය කළ යුතු දේ. ක්‍රියාකාරී නොවන: පද්ධතිය ක්‍රියා කරන ආකාරය.</span></div> </div>
+            <div class="question-block structured-question" id="sq11"> <h3 class="english-text">11. Give one example of a **Functional Requirement**.</h3> <span class="sinhala-text">11. **ක්‍රියාකාරී අවශ්‍යතාවයකට** එක් උදාහරණයක් දෙන්න.</span> <div class="structured-answer"> <textarea name="sq11-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr11"></div> <div class="solution" id="ss11">Solution: <span class="english-text">The system must allow users to register a new account.</span> <span class="sinhala-text">පිළිතුර: පද්ධතිය පරිශීලකයින්ට නව ගිණුමක් ලියාපදිංචි කිරීමට ඉඩ දිය යුතුය.</span></div> </div>
+            <div class="question-block structured-question" id="sq12"> <h3 class="english-text">12. Give one example of a **Non-functional Requirement**.</h3> <span class="sinhala-text">12. **ක්‍රියාකාරී නොවන අවශ්‍යතාවයකට** එක් උදාහරණයක් දෙන්න.</span> <div class="structured-answer"> <textarea name="sq12-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr12"></div> <div class="solution" id="ss12">Solution: <span class="english-text">The system must be available 99.9% of the time.</span> <span class="sinhala-text">පිළිතුර: පද්ධතිය 99.9% කාලයක් සඳහා ලබා ගත යුතුය.</span></div> </div>
+            <div class="question-block structured-question" id="sq13"> <h3 class="english-text">13. What is the main characteristic of the **V-Model**?</h3> <span class="sinhala-text">13. **V-ආකෘතියේ** ප්‍රධාන ලක්ෂණය කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq13-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr13"></div> <div class="solution" id="ss13">Solution: <span class="english-text">It emphasizes testing by relating each development phase (left side) to a corresponding testing phase (right side).</span> <span class="sinhala-text">පිළිතුර: එය එක් එක් සංවර්ධන අදියර අනුරූප පරීක්ෂණ අදියරකට සම්බන්ධ කිරීමෙන් පරීක්ෂා කිරීම අවධාරණය කරයි.</span></div> </div>
+            <div class="question-block structured-question" id="sq14"> <h3 class="english-text">14. Name the three common types of **Maintenance**.</h3> <span class="sinhala-text">14. **නඩත්තු** වල පොදු වර්ග තුන නම් කරන්න.</span> <div class="structured-answer"> <textarea name="sq14-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr14"></div> <div class="solution" id="ss14">Solution: <span class="english-text">Corrective, Adaptive, Perfective.</span> <span class="sinhala-text">පිළිතුර: නිවැරදි කිරීමේ, අනුවර්තන, පරිපූර්ණ.</span></div> </div>
+            <div class="question-block structured-question" id="sq15"> <h3 class="english-text">15. What is **Corrective Maintenance**?</h3> <span class="sinhala-text">15. **නිවැරදි කිරීමේ නඩත්තුව** යනු කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq15-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr15"></div> <div class="solution" id="ss15">Solution: <span class="english-text">Fixing bugs or defects found after deployment.</span> <span class="sinhala-text">පිළිතුර: යෙදවීමෙන් පසු සොයාගත් දෝෂ හෝ වැරදි නිවැරදි කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq16"> <h3 class="english-text">16. What is **Adaptive Maintenance**?</h3> <span class="sinhala-text">16. **අනුවර්තන නඩත්තුව** යනු කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq16-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr16"></div> <div class="solution" id="ss16">Solution: <span class="english-text">Modifying the system to adapt to changes in the environment (e.g., new OS, new tax law).</span> <span class="sinhala-text">පිළිතුර: පරිසරයේ වෙනස්කම් වලට අනුවර්තනය වීමට පද්ධතිය වෙනස් කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq17"> <h3 class="english-text">17. What is **Perfective Maintenance**?</h3> <span class="sinhala-text">17. **පරිපූර්ණ නඩත්තුව** යනු කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq17-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr17"></div> <div class="solution" id="ss17">Solution: <span class="english-text">Improving performance, usability, or adding minor enhancements requested by users.</span> <span class="sinhala-text">පිළිතුර: කාර්ය සාධනය, ප්‍රයෝජනවත් බව වැඩි දියුණු කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq18"> <h3 class="english-text">18. What is a **Wireframe** (in the context of design)?</h3> <span class="sinhala-text">18. **Wireframe** යනු කුමක්ද (සැලසුම් සන්දර්භය තුළ)?</span> <div class="structured-answer"> <textarea name="sq18-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr18"></div> <div class="solution" id="ss18">Solution: <span class="english-text">A visual guide representing the skeletal framework (layout and navigation) of an application without graphics or style.</span> <span class="sinhala-text">පිළිතුර: ග්‍රැෆික්ස් නොමැතිව යෙදුමක ඇටසැකිල්ල නියෝජනය කරන දෘශ්‍ය මාර්ගෝපදේශයකි.</span></div> </div>
+            <div class="question-block structured-question" id="sq19"> <h3 class="english-text">19. What does UAT stand for?</h3> <span class="sinhala-text">19. UAT යන්නෙහි තේරුම කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq19-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr19"></div> <div class="solution" id="ss19">Solution: <span class="english-text">User Acceptance Testing.</span> <span class="sinhala-text">පිළිතුර: පරිශීලක පිළිගැනීමේ පරීක්ෂණය.</span></div> </div>
+            <div class="question-block structured-question" id="sq20"> <h3 class="english-text">20. In the **Deployment** phase, what is the importance of **user training**?</h3> <span class="sinhala-text">20. **යෙදවීමේ** අදියරේදී **පරිශීලක පුහුණුවේ** වැදගත්කම කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq20-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr20"></div> <div class="solution" id="ss20">Solution: <span class="english-text">To ensure users can effectively operate the new system, minimizing errors and resistance.</span> <span class="sinhala-text">පිළිතුර: පරිශීලකයින්ට නව පද්ධතිය කාර්යක්ෂමව ක්‍රියාත්මක කළ හැකි බව සහතික කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq21"> <h3 class="english-text">21. List two advantages of the **Waterfall Model**.</h3> <span class="sinhala-text">21. **දිය ඇල්ල ආකෘතියේ** වාසි දෙකක් ලැයිස්තුගත කරන්න.</span> <div class="structured-answer"> <textarea name="sq21-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr21"></div> <div class="solution" id="ss21">Solution: <span class="english-text">1. Simple and easy to manage. 2. Clear documentation.</span> <span class="sinhala-text">පිළිතුර: 1. සරල හා කළමනාකරණය කිරීමට පහසුය. 2. පැහැදිලි ලේඛනගත කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq22"> <h3 class="english-text">22. List two disadvantages of the **Agile Model**.</h3> <span class="sinhala-text">22. **ඇජයිල් ආකෘතියේ** අවාසි දෙකක් ලැයිස්තුගත කරන්න.</span> <div class="structured-answer"> <textarea name="sq22-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr22"></div> <div class="solution" id="ss22">Solution: <span class="english-text">1. Requires constant customer involvement. 2. Less focus on detailed documentation.</span> <span class="sinhala-text">පිළිතුර: 1. නිරන්තර පාරිභෝගික සහභාගීත්වය අවශ්‍ය වේ. 2. සවිස්තරාත්මක ලේඛනගත කිරීම කෙරෙහි අඩු අවධානයක්.</span></div> </div>
+            <div class="question-block structured-question" id="sq23"> <h3 class="english-text">23. Briefly describe the purpose of **Unit Testing**.</h3> <span class="sinhala-text">23. **ඒකක පරීක්ෂණයේ (Unit Testing)** අරමුණ කෙටියෙන් විස්තර කරන්න.</span> <div class="structured-answer"> <textarea name="sq23-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr23"></div> <div class="solution" id="ss23">Solution: <span class="english-text">To test individual components or modules of the software in isolation to ensure they function correctly.</span> <span class="sinhala-text">පිළිතුර: මෘදුකාංගයේ තනි සංරචක නිවැරදිව ක්‍රියාත්මක වන බවට තහවුරු කිරීමට.</span></div> </div>
+            <div class="question-block structured-question" id="sq24"> <h3 class="english-text">24. What is **Technical Feasibility**?</h3> <span class="sinhala-text">24. **තාක්ෂණික ශක්‍යතාව** යනු කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq24-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr24"></div> <div class="solution" id="ss24">Solution: <span class="english-text">Assessing if the proposed system can be built using existing technology, resources, and skills.</span> <span class="sinhala-text">පිළිතුර: යෝජිත පද්ධතිය පවතින තාක්ෂණය, සම්පත් සහ කුසලතා භාවිතයෙන් ගොඩනැගිය හැකිද යන්න තක්සේරු කිරීම.</span></div> </div>
+            <div class="question-block structured-question" id="sq25"> <h3 class="english-text">25. Why is **Risk Analysis** important in the Spiral Model?</h3> <span class="sinhala-text">25. ස්පයිරල් ආකෘතියේ **අවදානම් විශ්ලේෂණය** වැදගත් වන්නේ ඇයි?</span> <div class="structured-answer"> <textarea name="sq25-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr25"></div> <div class="solution" id="ss25">Solution: <span class="english-text">It is the central focus of each iteration, helping the team proactively identify and mitigate threats.</span> <span class="sinhala-text">පිළිතුර: එය සෑම පුනරාවර්තනයකම කේන්ද්‍රීය අවධානය වන අතර, තර්ජන හඳුනා ගැනීමට සහ අවම කිරීමට උපකාරී වේ.</span></div> </div>
+            <div class="question-block structured-question" id="sq26"> <h3 class="english-text">26. What is the difference between **Data** and **Information** in an IS?</h3> <span class="sinhala-text">26. IS එකක **දත්ත** සහ **තොරතුරු** අතර වෙනස කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq26-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr26"></div> <div class="solution" id="ss26">Solution: <span class="english-text">Data is raw facts; Information is processed, organized, and structured data that provides context and meaning.</span> <span class="sinhala-text">පිළිතුර: දත්ත යනු අමු කරුණු; තොරතුරු යනු සැකසූ, සංවිධානාත්මක දත්ත ය.</span></div> </div>
+            <div class="question-block structured-question" id="sq27"> <h3 class="english-text">27. Name the four common methods of system **Conversion**.</h3> <span class="sinhala-text">27. පද්ධති **පරිවර්තනයේ** පොදු ක්‍රම හතර නම් කරන්න.</span> <div class="structured-answer"> <textarea name="sq27-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr27"></div> <div class="solution" id="ss27">Solution: <span class="english-text">Direct, Parallel, Phased, Pilot.</span> <span class="sinhala-text">පිළිතුර: සෘජු, සමාන්තර, අදියර, නියමු.</span></div> </div>
+            <div class="question-block structured-question" id="sq28"> <h3 class="english-text">28. What is the benefit of the **Parallel Conversion** method?</h3> <span class="sinhala-text">28. **සමාන්තර පරිවර්තන** ක්‍රමයේ ඇති වාසිය කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq28-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr28"></div> <div class="solution" id="ss28">Solution: <span class="english-text">Low risk, as the old system acts as a backup until the new system is fully proven.</span> <span class="sinhala-text">පිළිතුර: අඩු අවදානමක්, පැරණි පද්ධතිය උපස්ථයක් ලෙස ක්‍රියා කරයි.</span></div> </div>
+            <div class="question-block structured-question" id="sq29"> <h3 class="english-text">29. What is the purpose of the **SRS (Software Requirements Specification)** document?</h3> <span class="sinhala-text">29. **SRS (Software Requirements Specification)** ලේඛනයේ අරමුණ කුමක්ද?</span> <div class="structured-answer"> <textarea name="sq29-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr29"></div> <div class="solution" id="ss29">Solution: <span class="english-text">It serves as the official agreement between the customer and the developers detailing all functional and non-functional requirements.</span> <span class="sinhala-text">පිළිතුර: සියලුම ක්‍රියාකාරී සහ ක්‍රියාකාරී නොවන අවශ්‍යතා විස්තර කරන නිල එකඟතාවය ලෙස එය සේවය කරයි.</span></div> </div>
+            <div class="question-block structured-question" id="sq30"> <h3 class="english-text">30. State the main risk associated with using the Waterfall Model for a large project with constantly changing requirements.</h3> <span class="sinhala-text">30. නිරන්තරයෙන් වෙනස් වන අවශ්‍යතා සහිත විශාල ව්‍යාපෘතියක් සඳහා දිය ඇල්ල ආකෘතිය භාවිතා කිරීම හා සම්බන්ධ ප්‍රධාන අවදානම සඳහන් කරන්න.</span> <div class="structured-answer"> <textarea name="sq30-answer" placeholder="Your answer... / ඔබේ පිළිතුර..."></textarea> </div> <div class="result" id="sr30"></div> <div class="solution" id="ss30">Solution: <span class="english-text">Changes are very **costly and difficult** to incorporate once later stages (like Coding or Testing) have begun.</span> <span class="sinhala-text">පිළිතුර: පසුව ඇතිවන අදියර ආරම්භ කළ පසු වෙනස්කම් ඇතුළත් කිරීම ඉතා **මිල අධික වන අතර අපහසු** වේ.</span></div> </div>
+            
+            <button type="button" onclick="checkQuiz()" class="english-ui">Submit Answers</button>
+            <button type="button" onclick="checkQuiz()" class="sinhala-ui">පිළිතුරු ඉදිරිපත් කරන්න</button>
+        </form>
+
+        <div id="score-display">
+            </div>
+
+        <div class="action-buttons-bottom">
+            <button onclick="resetQuiz()" class="english-ui">Reset Worksheet</button>
+            <button onclick="resetQuiz()" class="sinhala-ui">වැඩ පත්‍රිකාව නැවත සකසන්න</button>
+            <button onclick="printWorksheet()" class="english-ui">Print / Save as PDF</button>
+            <button onclick="printWorksheet()" class="sinhala-ui">මුද්‍රණය / PDF ලෙස සුරකින්න</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Define correct answers for MCQs
+        const correctAnswers = {
+            q1: 'B', q2: 'B', q3: 'B', q4: 'C', q5: 'B', q6: 'B', q7: 'D', q8: 'B', q9: 'D', q10: 'C',
+            q11: 'B', q12: 'D', q13: 'C', q14: 'C', q15: 'C', q16: 'B', q17: 'C', q18: 'C', q19: 'B', q20: 'D',
+            q21: 'C', q22: 'B', q23: 'A', q24: 'D', q25: 'B', q26: 'A', q27: 'C', q28: 'B', q29: 'A', q30: 'D',
+            q31: 'B', q32: 'C', q33: 'D', q34: 'B', q35: 'C', q36: 'D', q37: 'B', q38: 'A', q39: 'D', q40: 'C',
+            q41: 'B', q42: 'C', q43: 'D', q44: 'A', q45: 'C', q46: 'B', q47: 'D', q48: 'D', q49: 'C', q50: 'C'
+        };
+        
+        const emojis = [
+            { emoji: '📝', concept: 'Requirements Identification' },
+            { emoji: '📐', concept: 'Solution Design' },
+            { emoji: '💻', concept: 'Coding/Implementation' },
+            { emoji: '🧪', concept: 'Testing & Quality Assurance' },
+            { emoji: '🚀', concept: 'Deployment/Go-Live' },
+            { emoji: '🔄', concept: 'Maintenance/Evolution' },
+            { emoji: '💧', concept: 'Waterfall Model (Sequential)' },
+            { emoji: '🏃', concept: 'Agile Model (Iterative)' },
+            { emoji: 'V', concept: 'V-Model (Verification/Validation)' },
+            { emoji: '🌀', concept: 'Spiral Model (Risk Analysis)' },
+            { emoji: '🤝', concept: 'Customer Collaboration' },
+            { emoji: '🐞', concept: 'Debugging/Bug Fixing' }
+        ];
+        
+        const totalMCQs = 50;
+        const totalStructured = 30;
+
+        /* ================================================= */
+        /* UI and Language Logic */
+        /* ================================================= */
+        function setLanguage(lang) {
+            const body = document.body;
+            const enButton = document.getElementById('lang-en');
+            const siButton = document.getElementById('lang-si');
+
+            body.classList.remove('english-only', 'sinhala-only');
+            enButton.classList.remove('active');
+            siButton.classList.remove('active');
+
+            if (lang === 'en') {
+                body.classList.add('english-only');
+                enButton.classList.add('active');
+                document.title = document.querySelector('.title-en').textContent;
+            } else if (lang === 'si') {
+                body.classList.add('sinhala-only');
+                siButton.classList.add('active');
+                document.title = document.querySelector('.title-si').textContent;
+            }
+        }
+        
+        /* ================================================= */
+        /* Reset and Print Functions */
+        /* ================================================= */
+        function resetQuiz() {
+            document.getElementById('sdlc-quiz').reset();
+            document.getElementById('student-name').value = '';
+            
+            document.querySelectorAll('.result, .solution').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.getElementById('score-display').innerHTML = '';
+
+            alert(document.body.classList.contains('sinhala-only') ? 'වැඩ පත්‍රිකාව නැවත සකස් කරන ලදී. (Reset Complete)' : 'Worksheet has been reset.');
+        }
+
+        function printWorksheet() {
+            // This function triggers the browser's print dialog, which allows saving as PDF.
+            window.print();
+        }
+
+        /* ================================================= */
+        /* Emoji Shuffling Logic */
+        /* ================================================= */
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function renderEmojis() {
+            const emojiNav = document.getElementById('emoji-nav');
+            const currentEmojis = [...emojis]; 
+            
+            shuffleArray(currentEmojis);
+            
+            emojiNav.innerHTML = ''; 
+
+            // Only show a subset of emojis (e.g., the first 8)
+            currentEmojis.slice(0, 8).forEach(item => {
+                const span = document.createElement('span');
+                span.className = 'emoji-concept';
+                span.textContent = item.emoji;
+                span.setAttribute('data-concept', item.concept);
+                span.title = item.concept; 
+                
+                span.addEventListener('click', () => {
+                    const message = document.body.classList.contains('sinhala-only')
+                        ? `SDLC සංකල්පය: ${item.concept}`
+                        : `SDLC Concept: ${item.concept}`;
+                    alert(message);
+                });
+                emojiNav.appendChild(span);
+            });
+        }
+        
+        /* ================================================= */
+        /* Quiz Checking Logic */
+        /* ================================================= */
+        function checkQuiz() {
+            let score = 0;
+            const form = document.getElementById('sdlc-quiz');
+            const totalQuestions = totalMCQs + totalStructured;
+            const isSinhala = document.body.classList.contains('sinhala-only');
+
+            // 1. Check MCQs (q1 to q50)
+            for (let i = 1; i <= totalMCQs; i++) {
+                const qId = 'q' + i;
+                const resultElement = document.getElementById('r' + i);
+                const solutionElement = document.getElementById('s' + i);
+                const userAnswer = form.elements[qId] ? form.elements[qId].value : null;
+                const correctAnswer = correctAnswers[qId];
+
+                if(solutionElement) solutionElement.style.display = 'block';
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    if(resultElement) {
+                        resultElement.className = 'result correct';
+                        resultElement.innerHTML = isSinhala ? 'නිවැරදි' : 'Correct';
+                    }
+                } else {
+                    if(resultElement) {
+                        resultElement.className = 'result incorrect';
+                        resultElement.innerHTML = isSinhala 
+                            ? 'වැරදි (පහත විසඳුම බලන්න)' 
+                            : 'Incorrect (Review Solution Below)';
+                    }
+                }
+                if(resultElement) resultElement.style.display = 'block';
+            }
+
+            // 2. Check Structured Questions (sq1 to sq30)
+            for (let i = 1; i <= totalStructured; i++) {
+                const sqId = 'sq' + i;
+                const resultElement = document.getElementById('sr' + i);
+                const solutionElement = document.getElementById('ss' + i);
+                const answerTextarea = form.elements[sqId + '-answer'];
+
+                if(solutionElement) solutionElement.style.display = 'block';
+
+                if (answerTextarea && answerTextarea.value.trim().length > 0) {
+                    score++; 
+                    if(resultElement) {
+                        resultElement.className = 'result correct';
+                        resultElement.innerHTML = isSinhala 
+                            ? 'පිළිතුරු සපයා ඇත (පහත විසඳුම බලන්න)' 
+                            : 'Attempted (Review Solution Below)';
+                    }
+                } else {
+                    if(resultElement) {
+                        resultElement.className = 'result incorrect';
+                        resultElement.innerHTML = isSinhala 
+                            ? 'පිළිතුරු දී නොමැත' 
+                            : 'Not Attempted';
+                    }
+                }
+                if(resultElement) resultElement.style.display = 'block';
+            }
+
+            // 3. Display Final Score
+            const scoreDisplay = document.getElementById('score-display');
+            const studentName = document.getElementById('student-name').value || (isSinhala ? 'ශිෂ්‍යයා' : 'Student');
+
+            if (isSinhala) {
+                 scoreDisplay.innerHTML = `
+                    <h2>අවසාන ලකුණු</h2>
+                    <p>ශිෂ්‍යයා: **${studentName}**</p>
+                    <p>ඔබට **${totalQuestions}** න් **${score}** ක් ලැබී ඇත.</p>
+                    <small>බහුවරණ ලකුණු ස්වයංක්‍රීයව ශ්‍රේණිගත කර ඇත. ව්‍යුහගත ප්‍රශ්න ලකුණු දී ඇත්තේ සම්පූර්ණ කිරීම සඳහා පමණි. නිරවද්‍යතාවය සඳහා ආදර්ශ විසඳුම් සමාලෝචනය කරන්න.</small>
+                `;
+            } else {
+                scoreDisplay.innerHTML = `
+                    <h2>Final Score</h2>
+                    <p>Student Name: **${studentName}**</p>
+                    <p>You scored **${score}** out of **${totalQuestions}** (50 MCQs + 30 Structured Attempts).</p>
+                    <small>MCQ score is automatically graded. Structured Question score is for completion only. Please review the model solutions for accuracy.</small>
+                `;
+            }
+        }
+
+        /* ================================================= */
+        /* Initialization */
+        /* ================================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize with English (as requested default in previous turns)
+            setLanguage('en'); 
+            
+            // Initial emoji render and start the shuffle timer
+            renderEmojis();
+            setInterval(renderEmojis, 10000); // Shuffle every 10 seconds
+        });
+    </script>
+</body>
+</html>
